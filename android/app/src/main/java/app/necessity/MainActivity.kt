@@ -20,6 +20,7 @@ import androidx.webkit.WebViewAssetLoader
 class MainActivity : Activity() {
     lateinit var web: WebView
     private var bridge: Bridge? = null
+    lateinit var loc: Loc
 
     companion object {
         @Volatile var visible = false
@@ -31,6 +32,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Notif.ensure(this)
+        loc = Loc(this)
         web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
         setContentView(web)
@@ -98,7 +100,7 @@ class MainActivity : Activity() {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) bridge?.listenNow()
             else bridge?.micDenied()
         }
-        if (requestCode == 1) js("window.__necResume&&window.__necResume()")
+        if (requestCode == 1) { loc.resume(); js("window.__necResume&&window.__necResume()") }
     }
 
     fun js(code: String) {
@@ -108,12 +110,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         visible = true
+        loc.resume()
         js("window.__necResume&&window.__necResume()")
     }
 
     override fun onPause() {
         super.onPause()
         visible = false
+        loc.pause()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -132,6 +136,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        loc.stop()
         bridge?.destroy()
         super.onDestroy()
     }

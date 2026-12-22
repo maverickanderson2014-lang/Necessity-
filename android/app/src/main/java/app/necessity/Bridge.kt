@@ -166,6 +166,12 @@ class Bridge(private val act: MainActivity) {
         return false
     }
 
+    @JavascriptInterface
+    fun startLoc() { act.runOnUiThread { act.loc.start() } }
+
+    @JavascriptInterface
+    fun stopLoc() { act.runOnUiThread { act.loc.stop() } }
+
     fun destroy() {
         try { tts?.shutdown() } catch (e: Exception) { }
         try { sr?.destroy() } catch (e: Exception) { }
