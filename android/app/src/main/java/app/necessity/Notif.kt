@@ -20,6 +20,14 @@ object Notif {
             c.enableVibration(true)
             nm.createNotificationChannel(c)
         }
+        if (nm.getNotificationChannel("glance") == null) {
+            val c = NotificationChannel("glance", "Lock screen card", NotificationManager.IMPORTANCE_DEFAULT)
+            c.setSound(null, null)
+            c.enableVibration(false)
+            c.setShowBadge(false)
+            c.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            nm.createNotificationChannel(c)
+        }
         if (nm.getNotificationChannel("alarms") == null) {
             val c = NotificationChannel("alarms", "Alarms and timers", NotificationManager.IMPORTANCE_HIGH)
             c.setSound(
@@ -56,5 +64,27 @@ object Notif {
         val n = b.build()
         if (channel == "alarms") n.flags = n.flags or Notification.FLAG_INSISTENT
         ctx.getSystemService(NotificationManager::class.java)?.notify(id, n)
+    }
+
+    fun glance(ctx: Context, on: Boolean, title: String, body: String) {
+        ensure(ctx)
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        if (!on) { nm.cancel(4242); return }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        val open = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val pi = PendingIntent.getActivity(ctx, 4242, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val n = Notification.Builder(ctx, "glance")
+            .setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setContentIntent(pi)
+            .build()
+        nm.notify(4242, n)
     }
 }

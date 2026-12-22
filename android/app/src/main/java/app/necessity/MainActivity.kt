@@ -8,7 +8,9 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.net.Uri
 import android.webkit.GeolocationPermissions
+import android.webkit.ValueCallback
 import android.webkit.PermissionRequest
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -21,6 +23,7 @@ class MainActivity : Activity() {
     lateinit var web: WebView
     private var bridge: Bridge? = null
     lateinit var loc: Loc
+    private var fileCb: ValueCallback<Array<Uri>>? = null
 
     companion object {
         @Volatile var visible = false
@@ -74,6 +77,20 @@ class MainActivity : Activity() {
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread { request.grant(request.resources) }
             }
+
+            override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+                fileCb?.onReceiveValue(null)
+                fileCb = cb
+                return try {
+                    val i = Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(i, 7)
+                    true
+                } catch (e: Exception) {
+                    fileCb = null
+                    false
+                }
+            }
         }
         val b = Bridge(this)
         bridge = b
@@ -81,6 +98,7 @@ class MainActivity : Activity() {
 
         var url = START
         if (intent?.getBooleanExtra("lock", false) == true) url += "#lock"
+        pendingGo = intent?.getStringExtra("go")
         web.loadUrl(url)
         askPermissions()
     }
@@ -103,6 +121,17 @@ class MainActivity : Activity() {
         if (requestCode == 1) { loc.resume(); js("window.__necResume&&window.__necResume()") }
     }
 
+    private var pendingGo: String? = null
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 7) {
+            val u = if (resultCode == RESULT_OK) data?.data else null
+            fileCb?.onReceiveValue(if (u != null) arrayOf(u) else null)
+            fileCb = null
+        }
+    }
+
     fun js(code: String) {
         runOnUiThread { try { web.evaluateJavascript(code, null) } catch (e: Exception) { } }
     }
@@ -112,6 +141,7 @@ class MainActivity : Activity() {
         visible = true
         loc.resume()
         js("window.__necResume&&window.__necResume()")
+        pendingGo?.let { g -> pendingGo = null; web.postDelayed({ js("window.__necGo&&window.__necGo(" + org.json.JSONObject.quote(g) + ")") }, 700) }
     }
 
     override fun onPause() {
@@ -124,6 +154,7 @@ class MainActivity : Activity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra("lock", false)) js("window.__necLock&&window.__necLock()")
+        intent.getStringExtra("go")?.let { g -> js("window.__necGo&&window.__necGo(" + org.json.JSONObject.quote(g) + ")") }
     }
 
     @Deprecated("Deprecated in Java")

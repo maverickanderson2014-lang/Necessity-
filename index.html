@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Cpath d='M20 46V18l24 28V18' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='14' r='4' fill='%23ff6a3d'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -373,6 +373,7 @@ html.haslive #mapBtns{top:calc(var(--safeT) + 112px)}
 .navon .maplibregl-ctrl-bottom-right{top:calc(var(--safeT) + 104px)}
 .dpin i{width:12px;height:12px;border-radius:50%;background:#fff;transform:rotate(45deg)}
 
+html[data-sec=habits]{--acc:var(--c-plans)}html[data-sec=notes]{--acc:var(--c-wall)}html[data-sec=money]{--acc:var(--c-map)}html[data-sec=pomo]{--acc:var(--c-clock)}html[data-sec=sleep]{--acc:var(--c-home)}html[data-sec=days]{--acc:var(--c-cal)}html[data-sec=review]{--acc:var(--c-rem)}html[data-sec=trips]{--acc:var(--c-wx)}
 html[data-sec=focus]{--acc:var(--c-map)}html[data-sec=helper]{--acc:var(--c-home)}html[data-sec=lock]{--acc:var(--red)}
 html.oneacc{--c-home:var(--fixacc);--c-cal:var(--fixacc);--c-plans:var(--fixacc);--c-rem:var(--fixacc);--c-clock:var(--fixacc);--c-map:var(--fixacc);--c-wx:var(--fixacc);--c-wall:var(--fixacc)}
 html.glass .card,html.glass .list,html.glass .seg,html.glass .cal{background:color-mix(in srgb,var(--solid) 58%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
@@ -403,6 +404,69 @@ html[data-motion=bouncy] #island.show{animation:ipop .8s var(--sp)}
 @keyframes orb{50%{transform:scale(1.08) rotate(20deg);border-radius:46% 54% 50% 50%}}
 .hface{width:118px;height:118px;flex:none}.hface svg{width:100%;height:100%}
 #hMic.live,#mic.live{background:var(--red);color:#fff;animation:pul 1s infinite}
+
+/* tools */
+.tools{cursor:default}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.tgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 0;border-radius:16px;transition:transform .3s var(--sp)}
+.tgrid button:active{transform:scale(.9)}
+.tgrid span{width:46px;height:46px;border-radius:15px;background:var(--tc);display:grid;place-items:center;color:#fff}
+.tgrid span svg{width:24px;height:24px}
+.hab{margin-bottom:10px;padding:14px}
+.hrow{display:flex;align-items:center;gap:12px}
+.hrow .t{font-weight:700;font-size:17px}
+.hck{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--hc);display:grid;place-items:center;color:transparent;flex:none;transition:background .3s,transform .4s var(--sp)}
+.hck svg{width:24px;height:24px}
+.hck.on{background:var(--hc);color:#fff;transform:scale(1.06)}
+.hfl{display:flex;align-items:center;gap:2px;color:var(--hc)}.hfl svg{width:20px;height:20px}.hfl b{font-size:20px}
+.hweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.hweek button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute)}
+.hweek i{width:24px;height:24px;border-radius:8px;background:var(--field);transition:background .3s}
+.hweek .on i{background:var(--hc)}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{position:relative;text-align:left}
+.note .t{font-weight:700;margin-bottom:6px}
+.note p{margin:0;white-space:pre-wrap;font-size:14px;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical}
+.npin{position:absolute;top:10px;right:12px;font-size:11px;color:var(--c-wall);font-weight:700}
+.nck{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:14px}
+.nck .ck{width:22px;height:22px;flex:none}.nck .ck svg{width:14px;height:14px}
+.nck.on span:last-child{text-decoration:line-through;color:var(--mute)}
+.nrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}.nrow .in1{flex:1}
+.mring{display:flex;align-items:center;gap:16px;margin-bottom:12px}.mring svg{width:110px;height:110px;flex:none}
+.mform{margin-bottom:6px}.mform .chips{margin:10px 0}
+.wbars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.wbars.sl{grid-template-columns:repeat(7,1fr)}
+.wbars>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.wb{position:relative;width:26px;height:90px;border-radius:8px;background:var(--field);overflow:hidden}
+.wb i{position:absolute;left:0;right:0;bottom:0;background:var(--acc);border-radius:8px;transition:height .6s var(--sp)}
+.wb u{position:absolute;left:0;right:0;height:2px;background:var(--text)}
+.slhero{text-align:center}
+.cnum{width:58px;height:58px;border-radius:18px;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.cnum b{font-size:22px}.cnum small{font-size:10px;color:var(--mute)}
+.cnum.now{background:var(--c-cal);color:#fff}.cnum.now small{color:#fff}
+.rv{display:flex;flex-direction:column;gap:4px}.rv b{font-size:28px;color:var(--rc)}.rv span{font-size:13px;color:var(--mute)}
+.trip{display:flex;gap:12px;align-items:center;margin-bottom:8px}.trip .t{font-weight:600}
+/* map extras */
+#navLanes{position:absolute;left:0;right:0;top:calc(var(--safeT) + 100px);z-index:3;display:flex;justify-content:center;gap:4px;pointer-events:none}
+#navLanes[hidden]{display:none}
+#navLanes span{width:40px;height:44px;border-radius:10px;background:#000;display:grid;place-items:center;color:#666;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#navLanes span.on{color:#fff}
+#navLanes svg{width:26px;height:26px}
+.navon #mapBtns{top:calc(var(--safeT) + 160px)}
+.spdw{flex:none!important;display:flex;gap:6px;align-items:center}
+.spd.over,.spdw.over .spd{background:var(--red);color:#fff}.spdw.over .spd span{color:#fff}
+.lim{width:46px;height:56px;border-radius:8px;background:#fff;color:#000;border:2.5px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.lim small{font-size:8px;font-weight:700}.lim b{font-size:22px}
+.lim.eu{width:52px;height:52px;border-radius:50%;border:5px solid #e8342a}.lim.eu small{display:none}
+.lim[hidden]{display:none}
+.navx{margin-top:10px}
+.chip:has(svg){display:inline-flex;align-items:center;gap:5px}.chip svg{width:16px;height:16px;flex:none}
+.navrow{gap:8px}.navrow .big2{font-size:22px;white-space:nowrap}
+.parkpin{width:34px;height:34px;border-radius:10px;background:#0a72e8;color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 14px rgba(0,0,0,.35),inset 0 0 0 2.5px #fff;animation:drop .6s var(--sp) both}
+.wxline{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--field)}
+.wxline.bad{background:color-mix(in srgb,var(--red) 18%,var(--field));color:var(--text)}
+.lnk{color:var(--c-rem);font-weight:600}
+.bar2 b{display:block;height:100%;background:var(--c-map);border-radius:2px;transition:width .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -450,7 +514,7 @@ html[data-motion=bouncy] #island.show{animation:ipop .8s var(--sp)}
   <section class="view mapv" id="v-map">
     <div id="mapEl"></div>
     <div id="mapTop"><form id="mapForm" class="sbar"><span class="sic" id="mapIc"></span><input id="mapIn" placeholder="Search or say where to" autocomplete="off" enterkeyhint="search"><button type="button" class="mic" id="mic" aria-label="Talk"></button></form></div>
-    <div id="navBan" hidden><div class="ni" id="nIc"></div><div style="min-width:0;flex:1"><div class="nd num" id="nD"></div><div class="nx" id="nX"></div></div><div class="nthen" id="nThen"></div></div>
+    <div id="navLanes" hidden></div><div id="navBan" hidden><div class="ni" id="nIc"></div><div style="min-width:0;flex:1"><div class="nd num" id="nD"></div><div class="nx" id="nX"></div></div><div class="nthen" id="nThen"></div></div>
     <div id="mapBtns"><button id="b3d" aria-label="Switch 2D and 3D">3D</button><button id="bLoc" aria-label="Follow my location"></button><button id="bNorth" aria-label="Point north" hidden></button></div>
     <div id="mapPanel"></div>
   </section>
@@ -468,6 +532,14 @@ html[data-motion=bouncy] #island.show{animation:ipop .8s var(--sp)}
   <section class="view" id="v-focus"><div class="wrap" id="focus"></div></section>
   <section class="view" id="v-helper"><div class="wrap" id="helper"></div></section>
   <section class="view" id="v-lock"><div class="wrap" id="lockv"></div></section>
+  <section class="view" id="v-habits"><div class="wrap" id="habits"></div></section>
+  <section class="view" id="v-notes"><div class="wrap" id="notes"></div></section>
+  <section class="view" id="v-money"><div class="wrap" id="money"></div></section>
+  <section class="view" id="v-pomo"><div class="wrap" id="pomo"></div></section>
+  <section class="view" id="v-sleep"><div class="wrap" id="sleep"></div></section>
+  <section class="view" id="v-days"><div class="wrap" id="days"></div></section>
+  <section class="view" id="v-review"><div class="wrap" id="review"></div></section>
+  <section class="view" id="v-trips"><div class="wrap" id="trips"></div></section>
   <section class="view" id="v-set"><div class="wrap" id="set"></div></section>
 </div>
 <nav id="dock" aria-label="Sections"><span id="dot"></span></nav>
@@ -475,7 +547,7 @@ html[data-motion=bouncy] #island.show{animation:ipop .8s var(--sp)}
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="sh"><button id="shX">Cancel</button><b id="shT"></b><button class="ok" id="shOk">Save</button></div><div class="sb" id="shB"></div></div>
 
-<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="lib/maplibre-gl.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -531,6 +603,7 @@ moon:sv('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>'),
 };
 const TURN={depart:sv('<circle cx="12" cy="17" r="3"/><path d="M12 14V4M8 8l4-4 4 4"/>',2.2),straight:sv('<path d="M12 20V4M7 9l5-5 5 5"/>',2.2),left:sv('<path d="M16 20v-7a3 3 0 0 0-3-3H5M9 6l-4 4 4 4"/>',2.2),right:sv('<path d="M8 20v-7a3 3 0 0 1 3-3h8M15 6l4 4-4 4"/>',2.2),'slight-left':sv('<path d="M14 20v-6L8 7M7.5 12V6.5H13"/>',2.2),'slight-right':sv('<path d="M10 20v-6l6-7M16.5 12V6.5H11"/>',2.2),'sharp-left':sv('<path d="M15 4v8l-7 6M7 12v6.5h6"/>',2.2),'sharp-right':sv('<path d="M9 4v8l7 6M17 12v6.5h-6"/>',2.2),uturn:sv('<path d="M8 20V9a4 4 0 0 1 8 0v4M12.5 10l3.5 3.5 3.5-3.5"/>',2.2),merge:sv('<path d="M12 20v-8L6 4M12 12l6-8M8.5 4H6v2.5"/>',2.2),exit:sv('<path d="M8 20V4M8 13l8-7M12 6h4v4"/>',2.2),roundabout:sv('<circle cx="12" cy="10" r="4"/><path d="M12 14v7M15 7l3.5-3.5M15 3.5h3.5V7"/>',2.2),arrive:sv('<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',2.2)};
 TURN['keep-left']=TURN['slight-left'];TURN['keep-right']=TURN['slight-right'];
+TURN.waypoint=TURN.arrive;
 const tIcon=t=>TURN[t]||TURN.straight;
 
 /* weather art */
@@ -612,7 +685,7 @@ function sysNote(title,body){try{if(window.NecessityNative)return;if(P().sysN&&w
 
 /* ---------- island (slide-down notifications) ---------- */
 const isl=$('island');let Q=[],cur=null,hideT=0,ringT=0;
-function notify(n){Q.push(n);sysNote(n.title,n.sub||'');if(!cur)nextN()}
+function notify(n){if(ALERTING&&!n.sticky&&typeof pmSilent==='function'&&pmSilent()){HELD.push(n);return}Q.push(n);sysNote(n.title,n.sub||'');if(!cur)nextN()}
 function nextN(){
   clearTimeout(hideT);clearInterval(ringT);
   cur=Q.shift()||null;
@@ -677,7 +750,7 @@ function go(v,back){
   document.querySelectorAll('.view').forEach(s=>s.classList.remove('on','back','fromL','fromR'));
   const el=$('v-'+v);el.classList.add('on');if(back)el.classList.add('back');else if(oi>=0&&ni>=0&&oi!==ni)el.classList.add(ni>oi?'fromR':'fromL');el.scrollTop=0;
   const map={home:'home',cal:'cal',plans:'plans',rem:'rem',clock:'clock',map:'map',wx:'home',wall:'home',set:'home',focus:'home',helper:'home',lock:''};
-  dock.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===map[v]));
+  dock.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===(map[v]??'home')));
   const ab=dock.querySelector('button.on');const dot=$('dot');
   if(ab)dot.style.left=(ab.offsetLeft+ab.offsetWidth/2-2.5)+'px';
   renderView();liveIsland();
@@ -705,7 +778,7 @@ function seg(el,v){el.querySelectorAll('button').forEach(b=>b.classList.toggle('
 
 /* ---------- render scheduling ---------- */
 let rq=0;function renderSoon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;applyTheme();paintWall();renderView();liveIsland();syncNative()})}
-function renderView(){({home:rHome,cal:rCal,plans:rPlans,rem:rRem,clock:rClock,map:rMap,wx:rWx,wall:rWall,set:rSet,focus:rFocus,helper:rHelper,lock:rLock}[VIEW]||rHome)()}
+function renderView(){({home:rHome,cal:rCal,plans:rPlans,rem:rRem,clock:rClock,map:rMap,wx:rWx,wall:rWall,set:rSet,focus:rFocus,helper:rHelper,lock:rLock,habits:rHabits,notes:rNotes,money:rMoney,pomo:rPomo,sleep:rSleep,days:rDays,review:rReview,trips:rTrips}[VIEW]||rHome)()}
 
 /* ================= HOME ================= */
 function upcoming(){
@@ -730,14 +803,16 @@ function rHome(){
   <div class="grid">
     <button class="card span2" data-go="wx" data-k="wx">${w?`<div class="wx">${wArt(w.icon,'hw')}<div class="grow" style="flex:1"><div class="big num">${tmp(w.temp)}°</div><div class="mini" style="margin:4px 0 0">${esc(w.condition)} · H ${tmp(w.high)}° L ${tmp(w.low)}°</div><div class="small">${esc(w.place||p.city)} · ${ago(w.at)}</div></div></div>`:`<div class="wx">${wArt('partly','hw')}<div><div style="font-weight:700;font-size:18px">Weather</div><div class="small">${p.city?'Tap to load the weather for '+esc(p.city):'Tap to see the weather where you are'}</div></div></div>`}</button>
     <button class="card span2" data-go="cal" data-k="next"><div class="lbl k-cal">${I.cal} Next up</div>${up.length?up.map(u=>`<div style="display:flex;align-items:center;gap:10px;padding:4px 0"><span class="cdot" style="background:${esc(u.color||'var(--acc)')}"></span><span style="flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.t)}</span><span class="small">${dayName(pk(u.date))}${u.start?' '+fmtHM(u.start):''}</span></div>`).join(''):`<div class="mute">Nothing coming up. Enjoy the space.</div>`}</button>
-    ${stCard()}
+    ${leaveCard()}${reviewCard()}${stCard()}${noteCards()}${daysCard()}
     <button class="card" data-go="rem" data-k="rem"><div class="lbl k-rem">${I.rem} Reminders</div><div class="big num">${rems.length}</div><div class="mini">${rems.slice(0,2).map(r=>`<div>${esc(r.title)}</div>`).join('')||'<div class="mute">All clear</div>'}</div></button>
     <button class="card" data-go="plans" data-k="todo"><div class="lbl k-plans">${I.plans} To-do</div><div class="ringw">${ringSvg}<div><div style="font-size:24px;font-weight:700" class="num">${dn}/${todos.length}</div><div class="small">done</div></div></div></button>
     <button class="card" data-go="clock" data-k="clock"><div class="lbl k-clock">${tm&&tm.endAt?I.timer+' Timer':I.alarm+' Next alarm'}</div><div style="font-size:26px;font-weight:700" class="num" id="hClk">${tm&&(tm.endAt||tm.left)?fmtDur(tmLeft()):(al?fmtHM(al.time):'None')}</div><div class="small">${tm&&tm.endAt?'running':al?esc(al.label||'Alarm'):'Tap to set one'}</div></button>
     <button class="card" data-go="map" data-k="map"><div class="lbl k-map">${I.map} Map</div><div style="font-size:20px;font-weight:700">${R?esc(R.name):'Where to?'}</div><div class="small">${R?esc(R.duration||''):'Live map with your location'}</div></button>
+    ${habCard()}${moneyCard()}${toolsCard()}
     <button class="card span2" data-go="wall" data-k="wall"><div class="lbl k-wall">${I.img} Wallpaper</div><div class="wpthumb"><canvas id="hWp"></canvas></div></button>
   </div>`;
-  (p.hide||[]).forEach(k=>{const e=$('home').querySelector('[data-k="'+k+'"]');if(e)e.remove()});
+  (p.hide||[]).forEach(k=>{$('home').querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.remove())});
+  bindNoteTicks($('home'));if($('hLeave'))$('hLeave').onclick=()=>{const n=nextLeave();if(!n)return;go('map');setTimeout(()=>{PLACE={name:n.e.place||n.e.title,sub:'',ll:n.e.ll};route(n.e.ll,n.e.place||n.e.title,'')},400)};
   const c=$('hWp');if(c){const r=c.getBoundingClientRect();drawWP(c,Math.round(r.width*2)||600,Math.round(r.height*2)||180,p.wp)}
   if(p.hclock==='analog')miniTick();
 }
@@ -778,13 +853,18 @@ function evSheet(e){
     <div class="list" style="margin-bottom:12px"><button class="setrow" id="eAllB" type="button"><span class="grow">All day</span><span class="sw${e.allDay?' on':''}" id="eAll"></span></button></div>
     <div class="row2" id="eTimes" style="${e.allDay?'display:none':''}"><label class="f"><span>Starts</span><input class="in1" type="time" id="eS" value="${esc(e.start)}"></label><label class="f"><span>Ends</span><input class="in1" type="time" id="eE" value="${esc(e.end)}"></label></div>
     <div class="f"><span>Color</span><div class="chips" id="eC">${COLORS.map(c=>`<button type="button" class="chip${c===e.color?' on':''}" data-c="${c}" style="width:44px;padding:0;display:grid;place-items:center" aria-label="Color"><span class="cdot" style="width:20px;height:20px;border-radius:10px;background:${c}"></span></button>`).join('')}</div></div>
+    <label class="f"><span>Place (optional)</span><input class="in1" id="eP" value="${esc(e.place||'')}" placeholder="Address or place name"></label>
+    <div class="list" style="margin-bottom:12px"><button class="setrow" id="eLvB" type="button"><span class="grow">Tell me when to leave<div class="small">Uses drive time from where you are</div></span><span class="sw${e.leave!==false?' on':''}" id="eLv"></span></button></div>
     <label class="f"><span>Alert</span><select class="in1" id="eA">${[[-1,'None'],[0,'At start'],[5,'5 min before'],[15,'15 min before'],[30,'30 min before'],[60,'1 hour before'],[1440,'1 day before']].map(([v,l])=>`<option value="${v}"${Number(e.alert)===v?' selected':''}>${l}</option>`).join('')}</select></label>
     <label class="f"><span>Notes</span><textarea class="in1" id="eN">${esc(e.notes)}</textarea></label>
     ${n?'':'<button class="del" id="eDel" type="button">Delete event</button>'}`,()=>{
       const t=val('eT');if(!t){$('eT').focus();return false}
-      put('events',Object.assign(e,{title:t,date:val('eD')||calSel,allDay:$('eAll').classList.contains('on'),start:val('eS'),end:val('eE'),color:($('eC').querySelector('.on')||{}).dataset?.c||COLORS[0],alert:Number($('eA').value),notes:val('eN'),fired:''}));
+      const plc=val('eP'),moved=plc!==(e.place||'');
+      put('events',Object.assign(e,moved?{ll:null,trav:null}:{},{place:plc,leave:$('eLv').classList.contains('on'),title:t,date:val('eD')||calSel,allDay:$('eAll').classList.contains('on'),start:val('eS'),end:val('eE'),color:($('eC').querySelector('.on')||{}).dataset?.c||COLORS[0],alert:Number($('eA').value),notes:val('eN'),fired:''}));
+      if(plc&&(moved||!e.ll))setTimeout(()=>evGeo(e.id),50);else if(plc)setTimeout(()=>evTravel(e.id),50);
       calSel=val('eD')||calSel;const d=pk(calSel);calM=new Date(d.getFullYear(),d.getMonth(),1);
     });
+  $('eLvB').onclick=()=>$('eLv').classList.toggle('on');
   $('eAllB').onclick=()=>{const s=$('eAll');s.classList.toggle('on');$('eTimes').style.display=s.classList.contains('on')?'none':''};
   $('eC').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;$('eC').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))};
   if(!n)$('eDel').onclick=()=>{del('events',e.id);closeSheet()};
@@ -807,7 +887,7 @@ function rPlans(){
     const all=Object.values(S.todos).sort((a,b)=>a.at-b.at);const open=all.filter(t=>!t.done),done=all.filter(t=>t.done);
     const row=t=>`<div class="it${t.done?' done':''}"><button class="ck${t.done?' on':''}" data-ck="${esc(t.id)}" aria-label="Done">${I.check}</button><span class="grow t">${esc(t.title)}</span><button class="x" data-rm="${esc(t.id)}" aria-label="Delete">${I.x}</button></div>`;
     $('todoList').innerHTML=(open.length?`<div class="list">${open.map(row).join('')}</div>`:`<div class="empty">${all.length?'Everything is done. Nice.':'Your list is empty. Add your first to-do above.'}</div>`)+(done.length?`<div class="top" style="margin-top:16px"><h2 style="flex:1;margin:0">Done · ${done.length}</h2><button class="chip" id="clrDone">Clear</button></div><div class="list">${done.map(row).join('')}</div>`:'');
-    $('todoList').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.todos[b.dataset.ck];b.classList.toggle('on');buzz(15);setTimeout(()=>put('todos',Object.assign({},t,{done:!t.done})),260)});
+    $('todoList').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.todos[b.dataset.ck];b.classList.toggle('on');buzz(15);setTimeout(()=>put('todos',Object.assign({},t,{done:!t.done,doneAt:t.done?0:Date.now()})),260)});
     $('todoList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>del('todos',b.dataset.rm));
     if($('clrDone'))$('clrDone').onclick=()=>done.forEach(t=>del('todos',t.id));
   }else{
@@ -856,7 +936,7 @@ function rRem(){
   const row=r=>`<div class="it${r.done?' done':''}"><button class="ck${r.done?' on':''}" data-ck="${esc(r.id)}" aria-label="Done">${I.check}</button><button class="grow" data-id="${esc(r.id)}" style="text-align:left"><span class="t" style="display:block">${esc(r.title)}</span><span class="s" style="${!r.done&&r.at<now?'color:var(--red)':''}">${whenLbl(r.at)}${r.note?' · '+esc(r.note):''}</span></button></div>`;
   const h=g.filter(x=>x[1].length).map(([n,l])=>`<h2>${n}</h2><div class="list">${l.map(row).join('')}</div>`).join('');
   $('remList').innerHTML=h||`<div class="empty">No reminders. Type one above and pick when.</div>`;
-  $('remList').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const r=S.reminders[b.dataset.ck];b.classList.toggle('on');buzz(15);setTimeout(()=>put('reminders',Object.assign({},r,{done:!r.done})),260)});
+  $('remList').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const r=S.reminders[b.dataset.ck];b.classList.toggle('on');buzz(15);setTimeout(()=>put('reminders',Object.assign({},r,{done:!r.done,doneAt:r.done?0:Date.now()})),260)});
   $('remList').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>remSheet(S.reminders[b.dataset.id]));
 }
 function remSheet(r,title){
@@ -972,7 +1052,8 @@ async function loadWx(){
     const hourly=w.hourly.time.slice(Math.max(0,hi),Math.max(0,hi)+12).map((t,i)=>{const k=Math.max(0,hi)+i;const d=new Date(t);return{time:i===0?'Now':(P().h24?pad(d.getHours()):(d.getHours()%12||12)+(d.getHours()<12?' AM':' PM')),temp:w.hourly.temperature_2m[k],icon:wmo(w.hourly.weather_code[k],w.hourly.is_day[k])[0]}});
     const days=w.daily.time.map((t,i)=>({day:WD[pk(t).getDay()].slice(0,3),high:w.daily.temperature_2m_max[i],low:w.daily.temperature_2m_min[i],icon:wmo(w.daily.weather_code[i],1)[0],rain:w.daily.precipitation_probability_max[i]}));
     const dirs=['N','NE','E','SE','S','SW','W','NW'];
-    put('cache',{id:'weather',at:Date.now(),city:p.city||'@here',place,temp:cu.temperature_2m,feels:cu.apparent_temperature,condition:cond,icon:ic,high:days[0].high,low:days[0].low,humidity:cu.relative_humidity_2m,wind:Math.round(cu.wind_speed_10m)+' mph '+dirs[Math.round(cu.wind_direction_10m/45)%8],rain:days[0].rain,hourly,days});
+    put('cache',{id:'weather',lat,lon,at:Date.now(),city:p.city||'@here',place,temp:cu.temperature_2m,feels:cu.apparent_temperature,condition:cond,icon:ic,high:days[0].high,low:days[0].low,humidity:cu.relative_humidity_2m,wind:Math.round(cu.wind_speed_10m)+' mph '+dirs[Math.round(cu.wind_direction_10m/45)%8],rain:days[0].rain,hourly,days});
+    try{wxAlerts(w,lat,lon)}catch(x){}
   }catch(e){wxErr=(e&&e.message)||"The weather didn't load. Check your internet and try again."}
   wxBusy=false;renderSoon();
 }
@@ -1045,6 +1126,7 @@ function onFix(lat,lon,acc,hd,spd,t){
   if(!S.cache.lastLoc||dist([S.cache.lastLoc.lon,S.cache.lastLoc.lat],meLL())>300){S.cache.lastLoc={id:'lastLoc',lon:ME.lon,lat:ME.lat};saveLocal()}
   if(!LOC.disp)LOC.disp=meLL().slice();
   if(first){rPanel();if(MAP)MAP.jumpTo({center:meLL(),zoom:Math.max(MAP.getZoom(),15.5)})}
+  if(G!==null&&TRIP&&acc<45){const q=meLL();if(TRIP.last){const dd=dist(TRIP.last,q);if(dd>4&&dd<400)TRIP.m+=dd}TRIP.last=q}
   accCircle();navTick();
 }
 function headNow(){return LOC.speed>1.5&&LOC.course!=null?LOC.course:(LOC.compass!=null?LOC.compass:LOC.course)}
@@ -1060,6 +1142,57 @@ function startGeo(){
 function stopGeo(){if(G!==null)return;nat('stopLoc');if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}}
 function circlePoly(c,r){const pts=[];const k=Math.cos(toR(c[1]))*111320,K=110540;for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;pts.push([c[0]+Math.cos(a)*r/k,c[1]+Math.sin(a)*r/K])}return{type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}}}
 function accCircle(){if(!MAP||!MAP.getSource('acc')||!LOC.disp)return;MAP.getSource('acc').setData(G===null&&LOC.acc>8?circlePoly(LOC.disp,LOC.acc):{type:'FeatureCollection',features:[]})}
+
+/* ---------- offline-capable tiles (nec:// protocol, Cache Storage) ---------- */
+const TILE={tpl:null},OFC='nec-off',AUC='nec-auto',TJ='https://nec.cache/tilejson';
+async function cGet(key){try{for(const n of [OFC,AUC]){const c=await caches.open(n);const r=await c.match(key);if(r)return r}}catch(e){}return null}
+async function cPut(n,key,body){try{const c=await caches.open(n);await c.put(key,new Response(body))}catch(e){}}
+const tkey=(z,x,y)=>'https://nec.cache/t/'+z+'/'+x+'/'+y;
+function autoPut(k,b){let n=+(localStorage.getItem('necAutoN')||0)+1;if(n>6000){try{caches.delete(AUC)}catch(e){}n=0}localStorage.setItem('necAutoN',n);cPut(AUC,k,b)}
+async function tileJSON(){try{if(navigator.onLine===false)throw 0;const j=await (await fetch('https://tiles.openfreemap.org/planet')).json();if(!j.tiles)throw 0;cPut(OFC,TJ,JSON.stringify(j));return j}catch(e){const r=await cGet(TJ);if(r)return r.json();throw new Error('offline')}}
+const tUrl=(z,x,y)=>TILE.tpl.replace('{z}',z).replace('{x}',x).replace('{y}',y);
+function regProto(){
+  if(regProto.done||!window.maplibregl||!maplibregl.addProtocol)return;regProto.done=1;
+  maplibregl.addProtocol('nec',async(prm,ac)=>{
+    const u=prm.url.slice(6);
+    if(u==='planet'){const j=await tileJSON();TILE.tpl=j.tiles[0];return{data:Object.assign({},j,{tiles:['nec://t/{z}/{x}/{y}']})}}
+    if(u.startsWith('t/')){const[z,x,y]=u.slice(2).split('/');const k=tkey(z,x,y);
+      if(navigator.onLine!==false&&TILE.tpl){try{const r=await fetch(tUrl(z,x,y),{signal:ac.signal});if(r.ok){const b=await r.arrayBuffer();autoPut(k,b.slice(0));return{data:b}}}catch(e){if(ac.signal.aborted)throw e}}
+      const c=await cGet(k);return{data:c?await c.arrayBuffer():new ArrayBuffer(0)}}
+    if(u.startsWith('fonts/')){const real='https://tiles.openfreemap.org/'+u;const k='https://nec.cache/'+u;
+      const c=await cGet(k);if(c)return{data:await c.arrayBuffer()};
+      try{const r=await fetch(real,{signal:ac.signal});if(r.ok){const b=await r.arrayBuffer();cPut(OFC,k,b.slice(0));return{data:b}}}catch(e){if(ac.signal.aborted)throw e}
+      return{data:new ArrayBuffer(0)}}
+    throw new Error('unknown');
+  });
+}
+const lon2t=(lon,z)=>Math.floor((lon+180)/360*2**z);
+const lat2t=(lat,z)=>{const r=toR(lat);return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};
+function areaTiles(b,z0){const out=[];for(let z=z0;z<=14;z++){const x0=lon2t(b[0],z),x1=lon2t(b[2],z),y0=lat2t(b[3],z),y1=lat2t(b[1],z);for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)out.push([z,x,y])}return out}
+const getAreas=()=>(S.cache.areas&&S.cache.areas.list)||[];
+let DL=null;
+function dlPlan(){if(!MAP)return null;const bb=MAP.getBounds();const b=[bb.getWest(),bb.getSouth(),bb.getEast(),bb.getNorth()];const z0=Math.max(5,Math.min(13,Math.floor(MAP.getZoom())-2));const t=areaTiles(b,z0);return{b,z0,n:t.length,tiles:t}}
+async function dlArea(){
+  const pl=dlPlan();if(!pl)return;if(pl.n>4000){notifyMini('That area is too big','Zoom in a little, then try again');return}
+  if(!TILE.tpl){try{TILE.tpl=(await tileJSON()).tiles[0]}catch(e){notifyMini("Can't download right now",'Check your internet');return}}
+  DL={done:0,n:pl.n,fail:0,stop:false};panel='offline';rPanel();
+  const c=await caches.open(OFC);let i=0;
+  const work=async()=>{while(i<pl.tiles.length&&!DL.stop){const[z,x,y]=pl.tiles[i++];try{const k=tkey(z,x,y);if(!(await c.match(k))){const r=await fetch(tUrl(z,x,y));if(!r.ok)throw 0;await c.put(k,new Response(await r.arrayBuffer()))}}catch(e){DL.fail++}DL.done++;if(DL.done%12===0&&panel==='offline')rDl()}};
+  await Promise.all([work(),work(),work(),work(),work(),work()]);
+  for(const f of ['Noto Sans Regular','Noto Sans Bold','Noto Sans Italic'])for(const rg of ['0-255','256-511','8192-8447']){try{const k='https://nec.cache/fonts/'+f+'/'+rg+'.pbf';if(!(await c.match(k))){const r=await fetch('https://tiles.openfreemap.org/fonts/'+encodeURIComponent(f)+'/'+rg+'.pbf');if(r.ok)await c.put(k,new Response(await r.arrayBuffer()))}}catch(e){}}
+  const stopped=DL.stop,ok=DL.done-DL.fail;DL=null;
+  if(!stopped&&ok>0){const cen=[(pl.b[0]+pl.b[2])/2,(pl.b[1]+pl.b[3])/2];let nm=await revName(cen[1],cen[0]);nm=(nm||'').split(',').pop().trim()||'Saved area';
+    put('cache',{id:'areas',list:[{id:uid('o'),name:nm,b:pl.b,z0:pl.z0,n:pl.n,at:Date.now()}].concat(getAreas())});notifyMini('Map saved for offline',nm+' · '+pl.n+' pieces')}
+  else if(!stopped)notifyMini("The download didn't work",'Check your internet and try again');
+  rPanel();
+}
+async function delArea(id){const all=getAreas(),a=all.find(x=>x.id===id);if(!a)return;const keep=new Set();all.filter(x=>x.id!==id).forEach(x=>areaTiles(x.b,x.z0).forEach(t=>keep.add(t.join('/'))));try{const c=await caches.open(OFC);for(const t of areaTiles(a.b,a.z0)){if(!keep.has(t.join('/')))await c.delete(tkey(...t))}}catch(e){}put('cache',{id:'areas',list:all.filter(x=>x.id!==id)});rPanel()}
+function rDl(){const e=$('dlBar');if(e&&DL){e.style.width=(DL.done/DL.n*100).toFixed(1)+'%';$('dlTxt').textContent=DL.done+' of '+DL.n}}
+
+/* ---------- sun position (night map while driving) ---------- */
+function sunAlt(lat,lon,ms){const rd=Math.PI/180,n=(ms-946728000000)/864e5;const L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)*rd;const lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*rd,eps=23.439*rd;const dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));const gm=(280.46061837+360.98564736629*n)%360;const ha=(gm+lon)*rd-ra;return Math.asin(Math.sin(lat*rd)*Math.sin(dec)+Math.cos(lat*rd)*Math.cos(dec)*Math.cos(ha))/rd}
+function isNight(){const l=ME||S.cache.lastLoc;if(!l)return false;return sunAlt(l.lat,l.lon,Date.now())<-2}
+function mapThemeWant(){const t=document.documentElement.dataset.app;if(t==='white'&&G!==null&&P().nightNav!==false&&isNight())return'black';return t}
 
 /* ---------- map style ---------- */
 const PAL={
@@ -1094,11 +1227,11 @@ function mapStyle(th){
   const roads=(id,classes,col,cas,w1,w2,minz)=>[
     {id:id+'-c',type:'line',source:'om','source-layer':'transportation',minzoom:minz||0,filter:['all',cls(classes),['!=',['get','brunnel'],'tunnel']],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':cas,'line-width':W(w1*1.5,w2*1.18),'line-opacity':['interpolate',['linear'],['zoom'],(minz||0),0,(minz||0)+.6,1]}},
     {id,type:'line',source:'om','source-layer':'transportation',minzoom:minz||0,filter:['all',cls(classes),['!=',['get','brunnel'],'tunnel']],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':col,'line-width':W(w1,w2),'line-opacity':['interpolate',['linear'],['zoom'],(minz||0),0,(minz||0)+.6,1]}}];
-  return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  return {version:8,glyphs:'nec://fonts/{fontstack}/{range}.pbf',
     projection:{type:['interpolate',['linear'],['zoom'],4,'vertical-perspective',6,'mercator']},
     sky:{'sky-color':c.sky,'horizon-color':c.hor,'fog-color':c.fog,'sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.5,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,6,.4,10,0]},
     light:{anchor:'viewport',position:[1.4,210,35],color:'#ffffff',intensity:th==='black'?.25:.4},
-    sources:{om:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},
+    sources:{om:{type:'vector',url:'nec://planet'}},
     layers:[
       {id:'bg',type:'background',paint:{'background-color':c.land}},
       {id:'res',type:'fill',source:'om','source-layer':'landuse',filter:cls(['residential','suburb','neighbourhood']),paint:{'fill-color':c.res}},
@@ -1127,7 +1260,7 @@ function mapStyle(th){
       {id:'place-big',type:'symbol',source:'om','source-layer':'place',filter:cls(['country','state']),maxzoom:7,layout:{'text-field':['get','name'],'text-font':FB,'text-size':['interpolate',['linear'],['zoom'],2,11,6,15],'text-transform':'uppercase','text-letter-spacing':.15},paint:{'text-color':c.txt2,'text-halo-color':c.halo,'text-halo-width':1.5}}
     ]};
 }
-const routeCol=()=>document.documentElement.dataset.app==='white'?'#0a72e8':'#2f8dff';
+const routeCol=()=>mapTheme==='white'?'#0a72e8':'#2f8dff';
 function addOverlays(){
   if(!MAP)return;
   addIcons(mapTheme);
@@ -1151,7 +1284,7 @@ function drawRoute(){
 function initMap(){
   if(MAP)return;
   if(!window.maplibregl){$('mapEl').innerHTML='<div class="empty" style="padding-top:40vh">The map needs an internet connection to load.</div>';return}
-  const t=document.documentElement.dataset.app;mapTheme=t;
+  regProto();const t=mapThemeWant();mapTheme=t;
   const last=S.cache.lastLoc;
   MAP=new maplibregl.Map({container:'mapEl',style:mapStyle(t),center:last?[last.lon,last.lat]:[-95,38],zoom:last?15:2.6,attributionControl:{compact:true},maxPitch:75,fadeDuration:180,pixelRatio:Math.min(devicePixelRatio||1,2.5)});
   MAP.once('load',()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');if(a)a.classList.remove('maplibregl-compact-show')});
@@ -1172,7 +1305,7 @@ function initMap(){
 }
 async function revName(lat,lon){try{const j=await (await fetch('https://photon.komoot.io/reverse?lon='+lon+'&lat='+lat+'&lang=en')).json();const p=(j.features[0]||{}).properties||{};return[p.housenumber&&p.street?p.housenumber+' '+p.street:p.street||p.name,p.city||p.town].filter(Boolean).join(', ')}catch(e){return''}}
 function poiKind(c){return({restaurant:'Restaurant',fast_food:'Fast food',cafe:'Cafe',bar:'Bar',pub:'Pub',bakery:'Bakery',ice_cream:'Ice cream',grocery:'Grocery',supermarket:'Supermarket',convenience:'Convenience store',shop:'Shop',clothing_store:'Clothing',mall:'Mall',park:'Park',playground:'Playground',hospital:'Hospital',pharmacy:'Pharmacy',dentist:'Dentist',doctors:'Doctor',school:'School',college:'College',university:'University',library:'Library',museum:'Museum',cinema:'Movie theater',fuel:'Gas station',parking:'Parking',charging_station:'EV charging',lodging:'Hotel',bank:'Bank',atm:'ATM',place_of_worship:'Place of worship',bus:'Bus stop',railway:'Station',airport:'Airport'})[c]||''}
-function themeMap(){const t=document.documentElement.dataset.app;if(MAP&&t!==mapTheme){mapTheme=t;MAP.setStyle(mapStyle(t))}}
+function themeMap(){const t=mapThemeWant();if(MAP&&t!==mapTheme){mapTheme=t;MAP.setStyle(mapStyle(t))}}
 
 /* ---------- puck + smooth camera loop ---------- */
 function puckEl(){const d=document.createElement('div');d.className='puck';d.innerHTML='<b></b><i></i><u></u>';return d}
@@ -1199,7 +1332,7 @@ function frame(t){
       const h2=MAP.getContainer().clientHeight;
       MAP.jumpTo({center:LOC.disp,bearing:br,zoom:nav?MAP.getZoom()+(z-MAP.getZoom())*Math.min(1,dt*1.5):MAP.getZoom(),pitch:nav?MAP.getPitch()+(58-MAP.getPitch())*Math.min(1,dt*2):MAP.getPitch(),padding:{top:nav?h2*.28:0,bottom:nav?h2*.02:0,left:0,right:0}});
     }
-    if(G!==null&&$('nSpd'))$('nSpd').textContent=fmtSpd(LOC.speed||0);
+    if(G!==null&&$('nSpd')){$('nSpd').textContent=fmtSpd(LOC.speed||0);const lim=curLimit(),le=$('nLim');if(le){le.hidden=!lim;if(lim){le.querySelector('b').textContent=lim;$('nSpd').parentNode.classList.toggle('over',fmtSpd(LOC.speed||0)>lim+4)}}}
   }
   requestAnimationFrame(frame);
 }
@@ -1267,6 +1400,33 @@ function showPlace(p){
 }
 async function quickEta(p){try{const j=await (await fetch('https://routing.openstreetmap.de/'+PROF[MODE]+'/route/v1/driving/'+ME.lon+','+ME.lat+';'+p.ll[0]+','+p.ll[1]+'?overview=false')).json();const r=j.routes&&j.routes[0];if(r)p.eta={s:r.duration,m:r.distance,mode:MODE}}catch(e){}}
 
+/* ---------- stops along the route, sharing, parking, trip log ---------- */
+let TRIP=null,STOPS={list:[],busy:false,label:''},parkMk=null;
+const STOPQ=[['Gas','gas station','amenity:fuel','car'],['Food','fast food','amenity:fast_food','food'],['Coffee','coffee','amenity:cafe','food'],['Restroom','toilets','amenity:toilets','health'],['EV charging','charging station','amenity:charging_station','car'],['Groceries','grocery','shop:supermarket','shop']];
+async function findStops(q){
+  if(!R)return;STOPS={list:[],busy:true,label:q[0]};panel='stops';rPanel();
+  const from=G!==null&&R.segI?R.segI:0,cs=R.coords.slice(from);
+  let total=0;const cum=[0];for(let i=1;i<cs.length;i++){total+=dist(cs[i-1],cs[i]);cum.push(total)}
+  const span=Math.min(total,80000),n=Math.max(1,Math.min(4,Math.ceil(span/8000)));const samples=[];
+  for(let k=0;k<n;k++){const want=span*(k+.5)/n;let i=cum.findIndex(c=>c>=want);if(i<0)i=cs.length-1;samples.push(cs[i])}
+  const seen={},out=[];
+  await Promise.all(samples.map(async c=>{try{const u='https://photon.komoot.io/api/?limit=8&lang=en&q='+encodeURIComponent(q[1])+'&osm_tag='+encodeURIComponent(q[2])+'&lat='+c[1]+'&lon='+c[0]+'&bbox='+[c[0]-.05,c[1]-.035,c[0]+.05,c[1]+.035].join(',');
+    const j=await (await fetch(u)).json();(j.features||[]).forEach(f=>{const p=photonFeat(f,null,q[0]);const key=p.name+p.ll.join();if(seen[key])return;seen[key]=1;const sn=snapToLine(p.ll,cs);if(sn.d>900)return;out.push(Object.assign(p,{k:q[3],off:sn.d,ahead:cum[Math.max(0,sn.i-1)]||0}))})}catch(e){}}));
+  STOPS.list=out.sort((a,b)=>a.ahead-b.ahead).slice(0,12);STOPS.busy=false;if(panel==='stops')rPanel();
+}
+async function addStop(p){
+  const keep=R,nav=G!==null;notifyMini('Adding a stop',p.name);
+  await route(keep.to,keep.name,keep.sub,nav,{name:p.name,ll:p.ll});
+  if(R&&nav){G=0;said={};panel='nav';rPanel();say('Stop added. '+R.steps[0].text)}
+}
+const osmLink=ll=>'https://www.openstreetmap.org/?mlat='+ll[1].toFixed(5)+'&mlon='+ll[0].toFixed(5)+'#map=17/'+ll[1].toFixed(5)+'/'+ll[0].toFixed(5);
+function shareText(t){if(NATIVE&&typeof NATIVE.share==='function'){nat('share',t);return}if(navigator.share){navigator.share({text:t}).catch(()=>{});return}try{navigator.clipboard.writeText(t).then(()=>notifyMini('Copied','Paste it into a message'),()=>notifyMini("Couldn't share here",'Try it in the Necessity app'))}catch(e){}}
+function shareTrip(){if(!R)return;const r=remain();const eta=new Date(Date.now()+r.ds*1000);const here=meLL();shareText("I'm on my way to "+R.name+'. I should get there around '+fmtT(eta)+'.'+(here?"\nHere's where I am right now: "+osmLink(here):''))}
+function saveParking(){const ll=meLL();if(!ll){notifyMini('Finding you…','Turn on location first');return}put('cache',{id:'parking',ll,at:Date.now()});notifyMini('Parking spot saved','Tap Parked car on the map to walk back');showParkMk()}
+function showParkMk(){if(!MAP)return;const c=S.cache.parking;if(!c){if(parkMk){parkMk.remove();parkMk=null}return}if(!parkMk){const el=document.createElement('button');el.className='parkpin';el.textContent='P';el.onclick=ev=>{ev.stopPropagation();MODE='walk';showPlace({name:'Your parked car',sub:'Parked '+whenLbl(S.cache.parking.at),ll:S.cache.parking.ll,k:'car',parking:1})};parkMk=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(c.ll).addTo(MAP)}else parkMk.setLngLat(c.ll)}
+const getTrips=()=>(S.cache.trips&&S.cache.trips.list)||[];
+function logTrip(t,arrived){const ms=Date.now()-t.start;if(t.m<150&&ms<120000)return;put('cache',{id:'trips',list:[{id:uid('tr'),to:t.to,mode:t.mode,start:t.start,end:Date.now(),m:Math.round(t.m),arrived:!!arrived}].concat(getTrips()).slice(0,300)})}
+
 /* ---------- routing with alternatives ---------- */
 const PROF={drive:'routed-car',walk:'routed-foot',bike:'routed-bike'};
 function tKey(s){const m=s.maneuver,t=m.type,mod=(m.modifier||'').replace(' ','-');if(t==='arrive')return'arrive';if(t==='depart')return'depart';if(t==='roundabout'||t==='rotary'||t==='roundabout turn'||t==='exit roundabout')return'roundabout';if(t==='merge')return'merge';if(t==='off ramp')return'exit';if(t==='fork')return mod.includes('left')?'keep-left':'keep-right';return TURN[mod]?mod:'straight'}
@@ -1285,25 +1445,53 @@ function instr(s,dest){const m=s.maneuver,t=m.type,mod=m.modifier||'',nm=s.name|
   if(t==='continue'||t==='new name')return(!mod||mod==='straight')?'Continue'+(nm?' on '+nm:''):'Keep '+mod.replace('slight ','')+onto;
   return(mod.startsWith('slight')?'Bear '+mod.replace('slight ',''):mod.startsWith('sharp')?'Turn sharp '+mod.replace('sharp ',''):'Turn '+mod)+onto}
 function shortName(s){return s.name||s.ref||''}
-async function route(to,name,sub,keepNav){
+function lanesOf(s){const it=(s.intersections||[])[0];if(!it||!it.lanes||!it.lanes.length)return null;return it.lanes.map(l=>({d:(l.indications||['straight'])[0],v:!!l.valid}))}
+const avoidList=()=>{const a=P().avoid||{};return['toll','motorway'].filter(k=>a[k])};
+async function route(to,name,sub,keepNav,via){
+  if(via===undefined&&keepNav&&R&&R.via&&!R.viaDone)via=R.via;
   if(!ME){PERR=geoErr||'Turn on location so I can find your route.';panel='err';rPanel();startGeo();return}
   if(!keepNav){panel='busy';rPanel()}
   try{
-    const u='https://routing.openstreetmap.de/'+PROF[MODE]+'/route/v1/driving/'+ME.lon+','+ME.lat+';'+to[0]+','+to[1]+'?overview=full&geometries=geojson&steps=true&alternatives=3';
-    const j=await (await fetch(u)).json();
-    if(!j.routes||!j.routes.length)throw 0;
-    ROUTES=j.routes.slice(0,3).map(r=>{const steps=r.legs[0].steps.filter(s=>s.maneuver).map(s=>({text:instr(s,name),turn:tKey(s),dm:s.distance,ds:s.duration,loc:s.maneuver.location,road:shortName(s),distance:fmtDist(s.distance)}));
-      return{name,sub:sub||'',to,coords:r.geometry.coordinates,dm:r.distance,ds:r.duration,steps,mode:MODE,duration:fmtSec(r.duration),distance:fmtDist(r.distance),via:viaName(steps)}});
+    const pts=[[ME.lon,ME.lat]].concat(via?[via.ll]:[]).concat([to]);
+    const base='https://routing.openstreetmap.de/'+PROF[MODE]+'/route/v1/driving/'+pts.map(q=>(+q[0]).toFixed(6)+','+(+q[1]).toFixed(6)).join(';')+'?overview=full&geometries=geojson&steps=true&alternatives='+(via?'false':'3');
+    const av=MODE==='drive'?avoidList():[],ex=av.length?'&exclude='+av.join(','):'';
+    const tries=[...new Set([base+(MODE==='drive'?'&annotations=maxspeed':'')+ex,base+ex,base])];
+    let j=null,used=0;
+    for(let i=0;i<tries.length&&!j;i++){try{const jj=await (await fetch(tries[i])).json();if((!jj.code||jj.code==='Ok')&&jj.routes&&jj.routes.length){j=jj;used=i}}catch(e){}}
+    if(!j)throw 0;
+    const avoidFail=av.length>0&&tries[used].indexOf('exclude=')<0;
+    ROUTES=j.routes.slice(0,3).map(r=>{const steps=[];const maxs=[];
+      r.legs.forEach((lg,li)=>{const last=li===r.legs.length-1;
+        ((lg.annotation&&lg.annotation.maxspeed)||[]).forEach(m=>maxs.push(m));
+        lg.steps.forEach(s=>{if(!s.maneuver)return;if(s.maneuver.type==='depart'&&li>0)return;
+          let turn=tKey(s),text=instr(s,name);if(s.maneuver.type==='arrive'&&!last){turn='waypoint';text='Arrive at '+via.name}
+          steps.push({text,turn,dm:s.distance,ds:s.duration,loc:s.maneuver.location,road:shortName(s),distance:fmtDist(s.distance),lanes:lanesOf(s)})})});
+      return{name,sub:sub||'',to,coords:r.geometry.coordinates,dm:r.distance,ds:r.duration,steps,maxs,mode:MODE,duration:fmtSec(r.duration),distance:fmtDist(r.distance),via:via||null,viaName:viaName(steps),avoidFail}});
     RSEL=0;R=ROUTES[0];
     drawRoute();
-    if(!keepNav){panel='route';rPanel();if(MAP){const b=new maplibregl.LngLatBounds();ROUTES.forEach(r=>r.coords.forEach(c=>b.extend(c)));CAM='free';rMapBtns();const ph=$('mapPanel').offsetHeight||300;fitFlat(b,{top:120,bottom:Math.min(MAP.getContainer().clientHeight*.62,ph+110),left:40,right:70})}}
+    if(!keepNav){panel='route';rPanel();if(MAP){const b=new maplibregl.LngLatBounds();ROUTES.forEach(r=>r.coords.forEach(c=>b.extend(c)));CAM='free';rMapBtns();const ph=$('mapPanel').offsetHeight||300;fitFlat(b,{top:120,bottom:Math.min(MAP.getContainer().clientHeight*.62,ph+110),left:40,right:70})}
+      routeWx(R).then(()=>{if(panel==='route')rPanel()})}
     return R;
   }catch(e){if(!keepNav){PERR="I couldn't find a route there. Try another place or way of getting there.";panel='err';rPanel()}}
+}
+/* weather along the route */
+const BADWX=c=>c>=95?'Storms':(c>=71&&c<=77)||c===85||c===86?'Snow':c===66||c===67||c===56||c===57?'Freezing rain':(c>=61&&c<=65)||(c>=80&&c<=82)?'Rain':(c>=51&&c<=55)?'Drizzle':'';
+async function routeWx(r){
+  if(!r||r.wx)return;r.wx={t:'Checking the weather on your route…'};
+  try{const fr=r.ds>1200?[0,.33,.66,1]:[0,1];const now=Date.now();let worst=null;
+    const res=await Promise.all(fr.map(async f=>{const c=r.coords[Math.min(r.coords.length-1,Math.round(f*(r.coords.length-1)))];const at=now+f*r.ds*1000;
+      const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[1].toFixed(3)+'&longitude='+c[0].toFixed(3)+'&hourly=weather_code,precipitation_probability&forecast_days=2&timeformat=unixtime')).json();
+      const h=j.hourly;let k=0,best=1e15;h.time.forEach((t,i)=>{const d=Math.abs(t*1000-at);if(d<best){best=d;k=i}});return{f,at,code:h.weather_code[k],pr:(h.precipitation_probability||[])[k]}}));
+    const rank={Storms:5,'Freezing rain':4,Snow:3,Rain:2,Drizzle:1};
+    res.forEach(x=>{const b=BADWX(x.code);if(b&&(x.pr==null||x.pr>=35)&&(!worst||rank[b]>rank[worst.b]))worst=Object.assign({b},x)});
+    if(worst){const where=worst.f===0?'where you are now':worst.f===1?'near the end':worst.f<.5?'early in the trip':'later in the trip';r.wx={bad:1,t:worst.b+' likely '+where+', around '+fmtT(new Date(worst.at))+'.'}}
+    else r.wx={t:'No rain or snow expected on this route.'};
+  }catch(e){r.wx={t:''}}
 }
 function viaName(steps){let best='',m=0;const roads={};steps.forEach(s=>{if(s.road){roads[s.road]=(roads[s.road]||0)+s.dm;if(roads[s.road]>m){m=roads[s.road];best=s.road}}});return best}
 function pickRoute(i){if(!ROUTES[i])return;RSEL=i;R=ROUTES[i];drawRoute();buzz(8);rPanel()}
 function startNav(){
-  if(!R)return;G=0;said={};offN=0;CAM='heading';D3=true;
+  if(!R)return;G=0;said={};offN=0;CAM='heading';D3=true;TRIP={start:Date.now(),m:0,last:meLL(),to:R.name,mode:R.mode,ll:R.to};themeMap();
   if(MAP){MAP.setLayoutProperty('b3','visibility','visible')}
   clearPins();if(PLACE)addRecent(PLACE);
   rMapBtns();panel='nav';drawRoute();rPanel();
@@ -1311,7 +1499,7 @@ function startNav(){
   if(ME&&MAP)MAP.easeTo({center:LOC.disp||meLL(),pitch:58,zoom:17.3,bearing:LOC.head||0,duration:1400});
   startGeo();
 }
-function endNav(msg){G=null;R=null;ROUTES=[];RES=[];$('mapIn').value='';drawRoute();if(destMk){destMk.remove();destMk=null}panel='idle';$('navBan').hidden=true;$('mapTop').hidden=false;$('v-map').classList.remove('navon');CAM='follow';if(MAP)MAP.easeTo({pitch:D3?62:0,bearing:0,zoom:16,duration:1000,padding:{top:0,bottom:0,left:0,right:0}});rMapBtns();rPanel();liveIsland();accCircle();if(msg)notifyMini(msg,'')}
+function endNav(msg,arrived){const tr=TRIP;TRIP=null;if(tr)logTrip(tr,arrived);const wasDrive=R&&R.mode==='drive';G=null;R=null;ROUTES=[];RES=[];$('mapIn').value='';themeMap();if(arrived&&wasDrive)setTimeout(()=>notify({title:'Save your parking spot?',sub:'So you can find your car later',color:'var(--c-map)',icon:I.map,ms:12000,actions:[{label:'Not now'},{label:'Save spot',p:true,fn:()=>saveParking()}]}),1500);drawRoute();if(destMk){destMk.remove();destMk=null}panel='idle';$('navBan').hidden=true;$('mapTop').hidden=false;$('v-map').classList.remove('navon');CAM='follow';if(MAP)MAP.easeTo({pitch:D3?62:0,bearing:0,zoom:16,duration:1000,padding:{top:0,bottom:0,left:0,right:0}});rMapBtns();rPanel();liveIsland();accCircle();if(msg)notifyMini(msg,'')}
 async function navTick(){
   if(G===null||!R||!ME)return;
   const here=meLL();
@@ -1323,24 +1511,29 @@ async function navTick(){
   if(!nx){rBanner();return}
   const d=dist(here,nx.loc);
   const drive=R.mode==='drive';
-  if(nx.turn==='arrive'&&d<(drive?35:18)){notify({title:'You have arrived',sub:R.name,color:'var(--c-map)',icon:TURN.arrive,ms:5000});say('You have arrived at '+R.name);endNav();return}
+  if(nx.turn==='arrive'&&d<(drive?35:18)){notify({title:'You have arrived',sub:R.name,color:'var(--c-map)',icon:TURN.arrive,ms:5000});say('You have arrived at '+R.name);endNav('',true);return}
+  if(nx.turn==='waypoint'&&d<(drive?35:18)){G++;R.viaDone=true;notify({title:'Stop reached',sub:R.via?R.via.name:'',color:'var(--c-map)',icon:TURN.arrive,ms:4000});say('You have reached your stop. Then '+lc((R.steps[G+1]||{}).text||''));rBanner();rPanel();return}
+  if(said.thm!==Math.floor(Date.now()/6e4)){said.thm=Math.floor(Date.now()/6e4);themeMap()}
   if(d<(drive?25:12)){G++;const n2=R.steps[G+1];if(n2&&!said['now'+(G+1)]){said['now'+(G+1)]=1;if(n2.dm<200)say('Then '+lc(n2.text))}}
   else{
     const far=drive?(LOC.speed>20?800:400):120,near=drive?(LOC.speed>20?250:110):35;
     if(d<far&&d>near*1.6&&!said['far'+(G+1)]){said['far'+(G+1)]=1;say('In '+fmtDist(d)+', '+lc(nx.text))}
     if(d<near&&!said['near'+(G+1)]){said['near'+(G+1)]=1;say(nx.text)}
   }
+  R.segI=snap.i;
   if(snap.d>(drive?55:35)&&LOC.acc<40&&!rerouting){offN++;if(offN>=3){offN=0;rerouting=true;notify({title:'Rerouting',sub:R.name,color:'var(--c-map)',icon:LOCI,ms:2200});const keep=R;await route(keep.to,keep.name,keep.sub,true);rerouting=false;if(R){G=0;said={};panel='nav';rPanel();say('New route. '+R.steps[0].text)}}}else if(snap.d<30)offN=0;
   rBanner();rPanel(true);
 }
 function remain(){if(!R||G===null)return{dm:0,ds:0};const here=meLL();const nx=R.steps[G+1];const dNext=nx&&here?dist(here,nx.loc):0;let dm=dNext,ds=0;for(let i=G+1;i<R.steps.length;i++){dm+=R.steps[i].dm||0;ds+=R.steps[i].ds||0}const cur=R.steps[G];const frac=cur&&cur.dm?Math.min(1,dNext/cur.dm):1;ds+=(cur?cur.ds:0)*frac;if(LOC.speed>3&&R.mode==='drive'){ds=Math.min(ds*1.4,Math.max(ds*.7,ds))}return{dm,ds}}
 function rBanner(){
-  if(G===null||!R){$('navBan').hidden=true;$('mapTop').hidden=false;$('v-map').classList.remove('navon');return}
+  if(G===null||!R){$('navBan').hidden=true;$('navLanes').hidden=true;$('mapTop').hidden=false;$('v-map').classList.remove('navon');return}
   const nx=R.steps[G+1]||R.steps[G];const d=ME&&nx?dist(meLL(),nx.loc):0;const n2=R.steps[G+2];
   $('mapTop').hidden=true;$('navBan').hidden=false;$('v-map').classList.add('navon');
   $('nIc').innerHTML=tIcon(nx.turn);$('nD').textContent=fmtDist(d);$('nX').textContent=nx.road&&nx.turn!=='arrive'?nx.road:nx.text;
   $('nThen').innerHTML=n2&&nx.dm<400&&n2.turn!=='depart'?`<span>Then</span>${tIcon(n2.turn)}`:'';
+  const ln=$('navLanes');if(nx.lanes&&nx.lanes.length>1&&d<900){ln.hidden=false;ln.innerHTML=nx.lanes.map(l=>`<span class="${l.v?'on':''}">${tIcon(l.d.replace(' ','-')==='none'?'straight':l.d.replace(' ','-'))}</span>`).join('')}else ln.hidden=true;
 }
+function curLimit(){if(!R||!R.maxs||!R.maxs.length||R.segI==null)return null;const m=R.maxs[Math.max(0,Math.min(R.maxs.length-1,R.segI-1))];if(!m||m.unknown||m.none||!m.speed)return null;const kmh=m.unit==='mph'?m.speed*1.609:m.speed;return P().unit==='C'?Math.round(kmh):Math.round(kmh/1.609/5)*5}
 const lc=t=>t?t[0].toLowerCase()+t.slice(1):t;
 function say(t){if(!P().voice||!t)return;t=String(t).replace(/(\d) ft\b/g,'$1 feet').replace(/(\d) mi\b/g,'$1 miles').replace(/(\d) km\b/g,'$1 kilometers').replace(/(\d) m\b/g,'$1 meters');if(window.NecessityNative){try{NecessityNative.speak(String(t))}catch(e){}return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
 function modeChips(){return`<div class="modes">${[['drive','Drive'],['walk','Walk'],['bike','Bike']].map(([m,l])=>`<button class="chip${m===MODE?' on':''}" data-m="${m}">${l}</button>`).join('')}</div>`}
@@ -1349,10 +1542,10 @@ function rPanel(light){
   const el=$('mapPanel');const c=meLL();
   if(panel==='nav'&&R){
     const r=remain();const eta=new Date(Date.now()+r.ds*1000);
-    const h=`<div class="navrow"><div class="spd"><b class="num" id="nSpd">${fmtSpd(LOC.speed||0)}</b><span>${P().unit==='C'?'km/h':'mph'}</span></div><div><div class="big2 num">${fmtT(eta,true)}</div><div class="small">arrival</div></div><div><div class="big2 num">${esc(fmtSec(r.ds))}</div><div class="small">${esc(fmtDist(r.dm))}</div></div><button class="btn end" id="pEnd">End</button></div>`;
+    const h=`<div class="navrow"><div class="spdw"><div class="spd"><b class="num" id="nSpd">${fmtSpd(LOC.speed||0)}</b><span>${P().unit==='C'?'km/h':'mph'}</span></div><div class="lim${P().unit==='C'?' eu':''}" id="nLim" hidden><small>LIMIT</small><b class="num"></b></div></div><div><div class="big2 num">${fmtT(eta,true)}</div><div class="small">arrival</div></div><div><div class="big2 num">${esc(fmtSec(r.ds))}</div><div class="small">${esc(fmtDist(r.dm))}</div></div><button class="btn end" id="pEnd">End</button></div><div class="chips navx"><button class="chip" id="pStops">${I.plus} Add a stop</button><button class="chip" id="pShare">${I.send} Share trip</button>${R.via&&!R.viaDone?`<span class="small" style="align-self:center">Stop: ${esc(R.via.name)}</span>`:''}</div>`;
     const nr=el.querySelector('.navrow');
     if(light&&nr){nr.querySelectorAll('.big2')[0].textContent=fmtT(eta,true);nr.querySelectorAll('.big2')[1].textContent=fmtSec(r.ds);nr.querySelectorAll('.small')[1].textContent=fmtDist(r.dm);return}
-    el.innerHTML=h;$('pEnd').onclick=()=>endNav();return;
+    el.innerHTML=h;$('pEnd').onclick=()=>endNav();$('pStops').onclick=()=>{panel='stopcat';rPanel()};$('pShare').onclick=shareTrip;return;
   }
   if(light)return;
   let h='';const saved=getSaved();
@@ -1365,19 +1558,31 @@ function rPanel(light){
     const rec=getRecent();
     h=`<div class="qgrid">${QUICK.map((q,i)=>`<button class="qbtn" data-q="${i}"><span class="pdot k-${q[3]}">${sv('<path d="'+GLYPH[q[3]]+'"/>',2.2)}</span><span>${q[0]}</span></button>`).join('')}</div>`+
       (saved.length||P().home?`<h3 class="ph3">Saved</h3><div class="plist">${P().home?`<button class="pres" id="pHome"><span class="pdot k-transit">${I.home}</span><span class="grow"><span class="t">Home</span><span class="s">${esc(P().home)}</span></span></button>`:''}${saved.map((r,i)=>rowHTML(Object.assign({saved:1,d:c?dist(c,r.ll):null},r),i,'data-sv')).join('')}</div>`:'')+
+      `<div class="plist" style="margin-top:6px"><button class="pres" id="pTrips"><span class="pdot k-car">${sv('<path d="'+GLYPH.car+'"/>',2.2)}</span><span class="grow"><span class="t">Trip history</span><span class="s">${getTrips().length} trips</span></span></button><button class="pres" id="pOff"><span class="pdot k-transit">${I.dl}</span><span class="grow"><span class="t">Offline maps</span><span class="s">${getAreas().length?getAreas().length+' saved':'Use the map with no signal'}</span></span></button></div>`+
       (rec.length?`<h3 class="ph3">Recent</h3><div class="plist">${rec.map((r,i)=>rowHTML(Object.assign({d:c?dist(c,r.ll):null},r),i,'data-rc')).join('')}</div>`:'');
   }
+  else if(panel==='stopcat'){h=`<div class="phead"><div class="pt2">Add a stop</div><button class="x" id="pBack2" aria-label="Close">${I.x}</button></div><div class="qgrid">${STOPQ.map((q,i)=>`<button class="qbtn" data-sq="${i}"><span class="pdot k-${q[3]}">${sv('<path d="'+GLYPH[q[3]]+'"/>',2.2)}</span><span>${q[0]}</span></button>`).join('')}</div>`}
+  else if(panel==='stops'){h=`<div class="phead"><div class="pt2">${esc(STOPS.label)} on your route</div><button class="x" id="pBack2" aria-label="Close">${I.x}</button></div>`+(STOPS.busy?`<div class="bar2"><i></i></div>`:STOPS.list.length?`<div class="plist">${STOPS.list.map((r,i)=>`<button class="pres" data-st="${i}"><span class="pdot k-${r.k||'other'}">${I.map}</span><span class="grow"><span class="t">${esc(r.name)}</span><span class="s">${esc('In '+fmtDist(r.ahead)+' · about '+fmtDist(r.off)+' off the route'+(r.sub?' · '+r.sub:''))}</span></span></button>`).join('')}</div>`:`<div class="mute">Nothing found close to your route.</div>`)}
+  else if(panel==='offline'){const ar=getAreas();const pl=dlPlan();
+    h=`<div class="phead"><div class="pt2">Offline maps</div><button class="x" id="pBack" aria-label="Close">${I.x}</button></div>`+
+    (DL?`<div class="small" id="dlTxt">${DL.done} of ${DL.n}</div><div class="bar2" style="margin-bottom:10px"><b id="dlBar" style="width:${(DL.done/DL.n*100).toFixed(1)}%"></b></div><button class="btn g" id="dlStop" style="width:100%">Stop</button>`:
+    `<p class="small" style="margin:0 0 10px">Move the map to show the area you want, then save it. The map works there with no signal. Search and new routes still need internet.</p><button class="btn go" id="dlGo" style="width:100%">${I.dl} Save this area${pl?' · about '+Math.max(1,Math.round(pl.n*.07))+' MB':''}</button>`)+
+    (ar.length?`<h3 class="ph3">Saved areas</h3><div class="plist">${ar.map(a=>`<div class="pres"><span class="pdot k-transit">${I.map}</span><span class="grow"><span class="t">${esc(a.name)}</span><span class="s">Saved ${esc(whenLbl(a.at))}</span></span><button class="x" data-da="${a.id}" aria-label="Delete">${I.x}</button></div>`).join('')}</div>`:'')}
   else if(panel==='place'&&PLACE){
     const isSaved=saved.some(s=>dist(s.ll,PLACE.ll)<30);
-    h=`<div class="phead"><div style="min-width:0"><div class="pt2">${esc(PLACE.name)}</div><div class="small">${esc([c?fmtDist(dist(c,PLACE.ll)):'',PLACE.sub].filter(Boolean).join(' · '))}</div></div><button class="x" id="pSave" aria-label="Save place" style="color:var(--c-plans)">${isSaved?STARF:STAR}</button><button class="x" id="pBack" aria-label="Close">${I.x}</button></div>${modeChips()}<button class="btn go" id="pDir" style="width:100%">${LOCI} ${PLACE.eta&&PLACE.eta.mode===MODE?esc(fmtSec(PLACE.eta.s))+' · ':''}Directions</button>`;
+    h=`<div class="phead"><div style="min-width:0"><div class="pt2">${esc(PLACE.name)}</div><div class="small">${esc([c?fmtDist(dist(c,PLACE.ll)):'',PLACE.sub].filter(Boolean).join(' · '))}</div></div><button class="x" id="pSave" aria-label="Save place" style="color:var(--c-plans)">${isSaved?STARF:STAR}</button><button class="x" id="pBack" aria-label="Close">${I.x}</button></div>${modeChips()}<button class="btn go" id="pDir" style="width:100%">${LOCI} ${PLACE.eta&&PLACE.eta.mode===MODE?esc(fmtSec(PLACE.eta.s))+' · ':''}Directions</button><div class="chips" style="margin-top:10px"><button class="chip" id="pShareP">${I.send} Share</button>${PLACE.parking?`<button class="chip" id="pUnpark">I got my car</button>`:''}</div>`;
   }
   else if(panel==='route'&&R){
     h=`<div class="phead"><div style="min-width:0"><div class="pt2">${esc(R.name)}</div><div class="small">${esc(R.sub)}</div></div><button class="x" id="pBack" aria-label="Close">${I.x}</button></div>${modeChips()}
-    <div class="ropts">${ROUTES.map((r,i)=>`<button class="ropt${i===RSEL?' on':''}" data-r="${i}"><span class="big2 num">${esc(r.duration)}</span><span class="s">${esc(r.distance)}${r.via?' · via '+esc(r.via):''}${i===0?' · fastest':''}</span></button>`).join('')}</div>
+    <div class="ropts">${ROUTES.map((r,i)=>`<button class="ropt${i===RSEL?' on':''}" data-r="${i}"><span class="big2 num">${esc(r.duration)}</span><span class="s">${esc(r.distance)}${r.viaName?' · via '+esc(r.viaName):''}${i===0&&ROUTES.length>1?' · fastest':''}</span></button>`).join('')}</div>
+    ${R.mode==='drive'?`<div class="chips" style="margin:0 0 10px"><button class="chip${(P().avoid||{}).toll?' on':''}" data-av="toll">No tolls</button><button class="chip${(P().avoid||{}).motorway?' on':''}" data-av="motorway">No highways</button><button class="chip" id="pStops">${I.plus} Add a stop</button></div>`:''}
+    ${R.avoidFail?`<p class="small" style="margin:0 0 8px;color:var(--red)">The route service couldn't avoid that here, so this route may use it.</p>`:''}
+    ${R.via?`<p class="small" style="margin:0 0 8px">Stopping at ${esc(R.via.name)} on the way. <button class="lnk" id="pNoStop">Remove stop</button></p>`:''}
+    ${R.wx&&R.wx.t?`<p class="small wxline${R.wx.bad?' bad':''}">${esc(R.wx.t)}</p>`:''}
     <button class="btn go" id="pGo" style="width:100%">Go</button>
     <details style="margin-top:10px"><summary class="small" style="padding:6px 2px;cursor:pointer">${R.steps.length} steps · arrive ${fmtT(new Date(Date.now()+R.ds*1000))} · no live traffic</summary><div class="list steps" style="background:none">${R.steps.map(s=>`<div class="it"><span class="ic2">${tIcon(s.turn)}</span><span class="grow"><span class="t" style="display:block">${esc(s.text)}</span><span class="s">${esc(s.distance)}</span></span></div>`).join('')}</div></details>`;
   }
-  else{panel='idle';h=`<div class="chips">${QUICK.slice(0,5).map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join('')}${P().home?`<button class="chip" id="pHome">Home</button>`:''}</div>${geoErr&&!ME?`<p class="small" style="margin:10px 2px 0">${esc(geoErr)}</p>`:''}`}
+  else{panel='idle';h=`<div class="chips">${QUICK.slice(0,5).map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join('')}${P().home?`<button class="chip" id="pHome">Home</button>`:''}${S.cache.parking?`<button class="chip" id="pCar">Parked car</button>`:`<button class="chip" id="pPark">Park here</button>`}</div>${geoErr&&!ME?`<p class="small" style="margin:10px 2px 0">${esc(geoErr)}</p>`:''}`}
   el.innerHTML=h;
   el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=QUICK[b.dataset.q];$('mapIn').value=q[0];search(q[1],{tag:q[2],near:1})});
   el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>showPlace(RES[b.dataset.i]));
@@ -1389,6 +1594,21 @@ function rPanel(light){
   if($('pDir'))$('pDir').onclick=()=>route(PLACE.ll,PLACE.name,PLACE.sub);
   if($('pGo'))$('pGo').onclick=startNav;
   if($('pHome'))$('pHome').onclick=()=>goHome();
+  el.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const a=Object.assign({},P().avoid||{});a[b.dataset.av]=!a[b.dataset.av];setP({avoid:a});route(R.to,R.name,R.sub,false,R.via)});
+  el.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>findStops(STOPQ[b.dataset.sq]));
+  el.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>addStop(STOPS.list[b.dataset.st]));
+  el.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>delArea(b.dataset.da));
+  if($('pStops'))$('pStops').onclick=()=>{panel='stopcat';rPanel()};
+  if($('pBack2'))$('pBack2').onclick=()=>{panel=G!==null?'nav':'route';rPanel()};
+  if($('pNoStop'))$('pNoStop').onclick=()=>route(R.to,R.name,R.sub,false,null);
+  if($('pTrips'))$('pTrips').onclick=()=>go('trips');
+  if($('pOff'))$('pOff').onclick=()=>{panel='offline';rPanel()};
+  if($('dlGo'))$('dlGo').onclick=dlArea;
+  if($('dlStop'))$('dlStop').onclick=()=>{if(DL)DL.stop=true};
+  if($('pShareP'))$('pShareP').onclick=()=>shareText(PLACE.name+(PLACE.sub?', '+PLACE.sub:'')+'\n'+osmLink(PLACE.ll));
+  if($('pPark'))$('pPark').onclick=()=>saveParking();
+  if($('pCar'))$('pCar').onclick=()=>{const c=S.cache.parking;MODE='walk';showPlace({name:'Your parked car',sub:'Parked '+whenLbl(c.at),ll:c.ll,k:'car',parking:1})};
+  if($('pUnpark'))$('pUnpark').onclick=()=>{del('cache','parking');showParkMk();PLACE=null;panel='idle';if(destMk){destMk.remove();destMk=null}rPanel()};
   if($('pSave'))$('pSave').onclick=()=>{const s=getSaved();const i=s.findIndex(x=>dist(x.ll,PLACE.ll)<30);if(i>=0){s.splice(i,1);notifyMini('Removed from saved','')}else{s.unshift({name:PLACE.name,sub:PLACE.sub||'',ll:PLACE.ll,k:PLACE.k||''});notifyMini('Saved',PLACE.name)}setSaved(s.slice(0,30));buzz(10);rPanel()};
 }
 async function goHome(){const h=P().home;if(!h){notifyMini('Add your home address','In Settings');return}const r=await search(h);if(r[0]){PLACE=Object.assign({},r[0],{name:'Home'});await route(r[0].ll,'Home',r[0].sub)}}
@@ -1408,8 +1628,8 @@ async function voiceCmd(raw){
 $('mapForm').onsubmit=e=>{e.preventDefault();const q=val('mapIn');if(!q)return;$('mapIn').blur();clearTimeout(sugT);voiceCmd(q)};
 $('mic').hidden=!(window.NecessityNative||window.SpeechRecognition||window.webkitSpeechRecognition);
 $('mic').onclick=()=>listen(t=>{$('mapIn').value=t},t=>{if(t)voiceCmd(t)},$('mic'));
-window.__map=()=>({G,R,CAM,MAP,LOC,loopOn,ME});
-function rMap(){initMap();themeMap();rMapBtns();rBanner();rPanel();startGeo();loopStart();setTimeout(()=>MAP&&MAP.resize(),60)}
+window.__map=()=>({G,R,CAM,MAP,LOC,loopOn,ME});if(location.hostname==='localhost')window.__ev=c=>eval(c);
+function rMap(){initMap();themeMap();rMapBtns();rBanner();rPanel();showParkMk();startGeo();loopStart();setTimeout(()=>MAP&&MAP.resize(),60)}
 
 /* ================= WALLPAPER ================= */
 const PALS={ember:['#140a07','#ff6a3d','#ffb38a','#5a1e12'],tide:['#04121c','#1f6feb','#56d4c4','#0b3550'],bloom:['#1a0f14','#ff7aa8','#ffd0de','#6d2a4b'],moss:['#0b130c','#3fa34d','#c9e4a6','#1f3d22'],dusk:['#120e1d','#7b6cff','#ffb08a','#2b2147'],sand:['#efe8dc','#d6b98c','#2a2420','#b07a4f'],ink:['#000000','#3a3a3e','#f5f5f7','#1c1c1f'],snow:['#f4f4f2','#d9dbe0','#9aa3b0','#ffffff']};
@@ -1459,17 +1679,23 @@ function rSet(){
   <div class="themes"><button id="thB" class="${t==='black'?'on':''}"><div class="pv" style="background:#000"><i style="background:#fff;width:50%"></i><i style="background:#2a2a2d"></i><i style="background:#2a2a2d;width:70%"></i></div>Black</button><button id="thW" class="${t==='white'?'on':''}"><div class="pv" style="background:#f2f2ef;box-shadow:inset 0 0 0 1px #ddd"><i style="background:#0b0b0c;width:50%"></i><i style="background:#fff"></i><i style="background:#fff;width:70%"></i></div>White</button></div>
   <div class="list"><button class="setrow" id="sWp"><span class="grow">Wallpaper behind the app</span><span class="sw${p.wpOn?' on':''}"></span></button><button class="setrow" id="s24"><span class="grow">24-hour time</span><span class="sw${p.h24?' on':''}"></span></button><button class="setrow" id="sU"><span class="grow">Temperature</span><span class="mute">°${p.unit}</span></button></div>
   <h2>Places</h2>
-  <div class="list"><button class="setrow" id="sCity"><span class="grow">Weather place</span><span class="mute">${esc(p.city||'My location')}</span></button><button class="setrow" id="sFrom"><span class="grow">Home address</span><span class="mute" style="max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.home||'Not set')}</span></button><button class="setrow" id="sVoice"><span class="grow">Spoken directions</span><span class="sw${p.voice?' on':''}"></span></button></div>
+  <div class="list"><button class="setrow" id="sCity"><span class="grow">Weather place</span><span class="mute">${esc(p.city||'My location')}</span></button><button class="setrow" id="sFrom"><span class="grow">Home address</span><span class="mute" style="max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.home||'Not set')}</span></button><button class="setrow" id="sVoice"><span class="grow">Spoken directions</span><span class="sw${p.voice?' on':''}"></span></button><button class="setrow" id="sNight"><span class="grow">Dark map at night while driving</span><span class="sw${p.nightNav!==false?' on':''}"></span></button></div>
   <h2>Alerts</h2>
-  <div class="list"><button class="setrow" id="sSnd"><span class="grow">Sounds and vibration</span><span class="sw${p.sound?' on':''}"></span></button><button class="setrow" id="sTest"><span class="grow">Show a test alert</span>${I.right}</button><button class="setrow" id="sSys"><span class="grow">Phone notifications<div class="small" id="sysSt">${perm==='granted'&&p.sysN?'On, when your phone allows it':perm==='denied'?'Blocked in this view':'Try turning them on'}</div></span>${I.right}</button></div>
+  <div class="list"><button class="setrow" id="sSnd"><span class="grow">Sounds and vibration</span><span class="sw${p.sound?' on':''}"></span></button><button class="setrow" id="sWxA"><span class="grow">Weather alerts<div class="small">Storms, freezing nights and very hot days</div></span><span class="sw${p.wxAlerts!==false?' on':''}"></span></button><button class="setrow" id="sRev"><span class="grow">Weekly review on Sundays</span><span class="sw${p.review!==false?' on':''}"></span></button>${window.NecessityNative?`<button class="setrow" id="sGl"><span class="grow">Show on lock screen<div class="small">Your next task and the weather, as a quiet notification</div></span><span class="sw${p.glance?' on':''}"></span></button><button class="setrow" id="sWid"><span class="grow">Home-screen widgets</span>${I.right}</button>`:''}<button class="setrow" id="sTest"><span class="grow">Show a test alert</span>${I.right}</button><button class="setrow" id="sSys"><span class="grow">Phone notifications<div class="small" id="sysSt">${perm==='granted'&&p.sysN?'On, when your phone allows it':perm==='denied'?'Blocked in this view':'Try turning them on'}</div></span>${I.right}</button></div>
   <p class="note">${window.NecessityNative?'Alerts slide down while Necessity is open, and come in as phone notifications even when it is closed.':'Alerts slide down from the top while Necessity is open. On this website they can be late or missing when it is closed. The Necessity Android app sends them even when it is closed.'}</p>
   ${INST?'<h2>App</h2><div class="list"><button class="setrow" id="sInst"><span class="grow">Install Necessity on this phone</span>'+I.right+'</button></div>':''}
   <h2>Your data</h2>
-  <p class="note" style="margin-top:0">Saved on this phone. Map data © OpenStreetMap contributors, OpenFreeMap. Places by Photon, routes by FOSSGIS OSRM, weather by Open-Meteo.</p>`;
+  <div class="list"><button class="setrow" id="sBak"><span class="grow">Save a backup file</span>${I.dl}</button><button class="setrow" id="sRes"><span class="grow">Restore from a backup</span>${I.right}</button></div>
+  <p class="note">Saved on this phone. Keep a backup file somewhere safe, like Google Drive, before you switch phones. Map data © OpenStreetMap contributors, OpenFreeMap. Places by Photon, routes by FOSSGIS OSRM, weather by Open-Meteo.</p>`;
   $('sCus').onclick=customSheet;
   $('thB').onclick=()=>setP({theme:'black'});$('thW').onclick=()=>setP({theme:'white'});
   $('sWp').onclick=()=>setP({wpOn:!P().wpOn});$('s24').onclick=()=>setP({h24:!P().h24});$('sU').onclick=()=>setP({unit:P().unit==='F'?'C':'F'});
   $('sSnd').onclick=()=>setP({sound:!P().sound});
+  $('sNight').onclick=()=>setP({nightNav:P().nightNav===false});$('sRev').onclick=()=>setP({review:P().review===false});
+  $('sWxA').onclick=()=>{setP({wxAlerts:P().wxAlerts===false});const w=S.cache.weather;if(w&&w.lat!=null)nat('wxSet',w.lat,w.lon,P().wxAlerts!==false)};
+  if($('sGl'))$('sGl').onclick=()=>setP({glance:!P().glance});
+  if($('sWid'))$('sWid').onclick=()=>openSheet('Home-screen widgets',`<ol class="steps2"><li>Press and hold an empty spot on your home screen.</li><li>Tap <b>Widgets</b>.</li><li>Find <b>Necessity</b> and pick <b>Trip</b> or <b>Today</b>.</li><li>Drag it where you want it.</li></ol><p class="note">Trip shows your next trip and when to leave. Today shows the time, the weather and your next task.</p>`);
+  $('sBak').onclick=backupNow;$('sRes').onclick=restorePick;
   $('sCity').onclick=citySheet;$('sVoice').onclick=()=>setP({voice:!P().voice});$('sFrom').onclick=()=>openSheet('Home address',`<label class="f"><span>Address</span><input class="in1" id="hIn" value="${esc(P().home||'')}" placeholder="123 Main St, Your City"></label><p class="note">Say "take me home" on the map to go here.</p>`,()=>setP({home:val('hIn')}));if($('sInst'))$('sInst').onclick=()=>{if(INST){INST.prompt();INST=null}};
   $('sTest').onclick=()=>notify({title:'Necessity',sub:'This is how your alerts look',detail:'Tap an alert to open it up and see more. Swipe it up to send it away.',icon:I.bell,actions:[{label:'Snooze 5 min',fn:()=>{}},{label:'Done',p:true}]});
   $('sSys').onclick=()=>{
@@ -1489,19 +1715,22 @@ function alertPlan(){
   Object.values(S.blocks).forEach(b=>{if(!b.remind)return;const d=pk(b.date);const[h,m]=b.start.split(':').map(Number);d.setHours(h,m,0,0);if(+d>now&&+d<end)out.push({id:'b-'+b.id,at:+d,title:b.title,body:'Now until '+fmtHM(b.end),kind:'plan'})});
   Object.values(S.alarms).forEach(a=>{if(!a.on)return;const[h,m]=a.time.split(':').map(Number);let n=0;for(let i=0;i<8&&n<(a.days&&a.days.length?7:1);i++){const d=addD(new Date(),i);d.setHours(h,m,0,0);if(+d<=now)continue;if(a.days&&a.days.length&&!a.days.includes(d.getDay()))continue;out.push({id:'a-'+a.id+'-'+i,at:+d,title:a.label||'Alarm',body:fmtHM(a.time),kind:'alarm'});n++}});
   const t=clk().timer;if(t&&t.endAt&&t.endAt>now)out.push({id:'timer',at:t.endAt,title:"Time's up",body:'Timer · '+fmtDur(t.dur),kind:'alarm'});
-  return out.sort((a,b)=>a.at-b.at).slice(0,80);
+  xAlerts().forEach(a=>{if(a.at>now)out.push({id:a.id,at:a.at,title:a.title,body:a.body,kind:a.kind})});
+  {const pm=pmGet();if(pm.endAt>now)out.push({id:'pomo',at:pm.endAt,title:pm.mode==='brk'?'Break is over':'Focus block done',body:pm.mode==='brk'?'Ready for another focus block?':'Nice work. Take a '+pm.brk+' minute break.',kind:'pomo'})}
+  return out.sort((a,b)=>a.at-b.at).slice(0,90);
 }
 let lastPlan='';
-function syncNative(){if(!NATIVE)return;const p=JSON.stringify(alertPlan());if(p!==lastPlan){lastPlan=p;nat('setAlerts',p)}}
+function syncNative(){if(!NATIVE)return;try{pushWidgets()}catch(e){}const p=JSON.stringify(alertPlan());if(p!==lastPlan){lastPlan=p;nat('setAlerts',p)}}
 window.__necSpeech=null;window.__necBack=()=>{if(VIEW==='lock'&&stLocked())return true;if(document.querySelector('#sheet.on')){closeSheet();return true}if(VIEW!=='home'){go('home',true);return true}return false};
 window.__necResume=()=>{checkAlerts();stCheck();renderSoon()};
 window.__necLock=()=>{stCheck(true)};
+window.__necGo=v=>{if($('v-'+v))go(v)};
 
 /* ================= SCREEN TIME (Focus) ================= */
 const ST_CATS=[['work','Workout'],['chore','Chores'],['study','Study'],['self','Self care'],['other','Other']];
 const stGet=()=>Object.assign({id:'st',on:false,items:[],day:'',done:[],paid:[],until:0,pass:''},S.cache.st||{});
 function stSave(o){const s=Object.assign(stGet(),o,{id:'st'});put('cache',s);return s}
-function stDay(){const s=stGet(),t=dk(new Date());if(s.day!==t)return stSave({day:t,done:[],paid:[]});return s}
+function stDay(){const s=stGet(),t=dk(new Date());if(s.day!==t){const hist=(s.hist||[]).concat(s.day&&s.on?[{day:s.day,n:s.items.length,d:s.done.filter(id=>s.items.some(i=>i.id===id)).length}]:[]).slice(-60);return stSave({day:t,done:[],paid:[],hist})}return s}
 function stLocked(){const s=stGet();return s.on&&s.items.length>0&&Date.now()>=s.until}
 function stPush(){const s=stGet();nat('stSet',!!(s.on&&s.items.length),Number(s.until)||0)}
 function stGrant(id){
@@ -1709,11 +1938,268 @@ function customSheet(){
   ['cuA','cuM','cuC','cuS','cuK','cuH'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(b)$(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))});
   $('cuV').onclick=e=>{const b=e.target.closest('[data-v]');if(b)b.classList.toggle('on')};
 }
-const HOMECARDS=[['wx','Weather'],['next','Next up'],['focus','Screen time'],['rem','Reminders'],['todo','To-do'],['clock','Clock'],['map','Map'],['wall','Wallpaper']];
+const HOMECARDS=[['wx','Weather'],['leave','Leave by'],['next','Next up'],['notes','Pinned notes'],['days','Countdowns'],['review','Week review'],['habits','Habits'],['money','Budget'],['tools','Tools'],['focus','Screen time'],['rem','Reminders'],['todo','To-do'],['clock','Clock'],['map','Map'],['wall','Wallpaper']];
+
+/* ================= TOOLS: habits, notes, budget, focus timer, sleep, countdowns, weekly review, trips ================= */
+const cget=(id,def)=>Object.assign({},def,S.cache[id]||{},{id});
+const cset=(id,o,def)=>put('cache',Object.assign(cget(id,def||{}),o,{id}));
+const vHead=(t,add)=>`<div class="top"><button class="ib" data-go="home" aria-label="Back">${I.left}</button><h1>${t}</h1>${add?`<button class="ib acc" id="${add}" aria-label="Add">${I.plus}</button>`:''}</div>`;
+const money=n=>{try{return(+n||0).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:(+n%1)?2:0})}catch(e){return'$'+(+n||0).toFixed(2)}};
+const todayK=()=>dk(new Date());
+const FLAME=sv('<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.6-8.3.4 1.6 1.3 2.6 2.3 3.1.2-2.6 1.4-4.7 3.4-6.1-.4 2.9 3.7 5.4 3.7 10.1 0 4-2.6 7.4-6.5 7.4z"/>');
+const NOTE=sv('<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6M14.5 3.5V7H18"/>');
+const COIN=sv('<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.4 0-2.5-.6-3-1.5M12 6.5v11"/>');
+const TARGET=sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>');
+const BED=sv('<path d="M3 18v-9M3 14h18v4M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>');
+const GIFT=sv('<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/>');
+const CHART=sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>');
+const ROAD=sv('<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/>');
+const TOOLS=[['habits','Habits',FLAME,'var(--c-plans)'],['notes','Notes',NOTE,'var(--c-wall)'],['money','Budget',COIN,'var(--c-map)'],['pomo','Focus',TARGET,'var(--c-clock)'],['sleep','Sleep',BED,'var(--c-home)'],['days','Countdowns',GIFT,'var(--c-cal)'],['review','Week',CHART,'var(--c-rem)'],['trips','Trips',ROAD,'var(--c-wx)']];
+function toolsCard(){return `<div class="card span2 tools" data-k="tools"><div class="lbl" style="color:var(--mute)">${I.plus} Tools</div><div class="tgrid">${TOOLS.map(([v,l,ic,c])=>`<button data-go="${v}" style="--tc:${c}"><span>${ic}</span>${l}</button>`).join('')}</div></div>`}
+
+/* ---------- extra alerts (leave-by, habits, sleep, countdowns, weekly review) ---------- */
+function xAlerts(){
+  const now=Date.now(),end=now+8*864e5,out=[];const add=o=>{if(o.at>now-12*6e4&&o.at<end)out.push(o)};
+  // leave-by
+  Object.values(S.events).forEach(e=>{const lv=leaveAt(e);if(lv)add({id:'lv-'+e.id+'-'+e.date+e.start,at:lv,title:'Time to leave for '+e.title,body:'About '+fmtSec(e.trav.s)+' away. It starts at '+fmtHM(e.start)+'.',kind:'cal',go:()=>{go('map');setTimeout(()=>{PLACE={name:e.place||e.title,sub:'',ll:e.ll};route(e.ll,e.place||e.title,'')},400)}})});
+  // habits
+  habGet().list.forEach(h=>{if(!h.rem)return;for(let i=0;i<8;i++){const d=addD(new Date(),i);const[hh,mm]=h.rem.split(':').map(Number);d.setHours(hh,mm,0,0);if(h.days&&h.days[dk(d)])continue;add({id:'hb-'+h.id+'-'+dk(d),at:+d,title:h.name,body:"Keep your streak going. Mark it done in Necessity.",kind:'rem',go:()=>go('habits')})}});
+  // sleep
+  const sl=slGet();if(sl.on)for(let i=0;i<8;i++){const d=addD(new Date(),i);if(sl.days.length&&!sl.days.includes(d.getDay()))continue;const[bh,bm]=sl.bed.split(':').map(Number);const b=new Date(d);b.setHours(bh,bm,0,0);
+    if(sl.wind)add({id:'sw-'+dk(d),at:+b-sl.wind*6e4,title:'Time to wind down',body:'Bedtime is at '+fmtHM(sl.bed)+'. Start getting ready for bed.',kind:'rem',go:()=>go('sleep')});
+    add({id:'sb-'+dk(d),at:+b,title:'Bedtime',body:'Tap Going to sleep in Necessity to log your sleep.',kind:'rem',go:()=>go('sleep')})}
+  // countdowns
+  dayGet().list.forEach(c=>{const nd=nextDay(c);if(!nd)return;const d0=new Date(nd);d0.setHours(9,0,0,0);const d1=addD(d0,-1);add({id:'cd-'+c.id+'-'+dk(d0),at:+d0,title:c.name+' is today',body:c.yearly?'Happy day!':'The day is here.',kind:'cal',go:()=>go('days')});add({id:'cd1-'+c.id+'-'+dk(d0),at:+d1,title:c.name+' is tomorrow',body:WD[d0.getDay()]+', '+MON[d0.getMonth()]+' '+d0.getDate(),kind:'cal',go:()=>go('days')})});
+  // weekly review: Sundays 6 PM
+  if(P().review!==false){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7));d.setHours(18,0,0,0);if(+d<now-12*6e4)d.setDate(d.getDate()+7);add({id:'wr-'+dk(d),at:+d,title:'Your week in review is ready',body:'See what you finished this week.',kind:'rem',go:()=>go('review')})}
+  return out;
+}
+function xCheck(){
+  const f=cget('xf',{ids:[]});const now=Date.now();let ch=false;
+  xAlerts().forEach(a=>{if(a.at>now||now-a.at>10*6e4||f.ids.includes(a.id))return;f.ids.push(a.id);ch=true;
+    if(a.id.startsWith('hb-')){const h=habGet().list.find(x=>a.id.startsWith('hb-'+x.id));if(h&&h.days[todayK()])return}
+    notify({title:a.title,sub:a.body,color:a.kind==='cal'?'var(--c-cal)':'var(--c-rem)',icon:a.kind==='cal'?I.cal:I.bell,ms:12000,actions:[{label:'OK'},{label:a.id.startsWith('lv-')?'Directions':'Open',p:true,fn:a.go}]})});
+  if(ch)cset('xf',{ids:f.ids.slice(-150)});
+}
+
+/* ---------- leave-by: event place + travel time ---------- */
+function evStart(e){const d=pk(e.date);const[h,m]=(e.start||'09:00').split(':').map(Number);d.setHours(h,m,0,0);return+d}
+function leaveAt(e){if(e.allDay||e.leave===false||!e.ll||!e.trav||!e.trav.s)return 0;return evStart(e)-e.trav.s*1100-5*6e4}
+async function evGeo(id){const e=S.events[id];if(!e||!e.place)return;const c=meLL()||(S.cache.lastLoc?[S.cache.lastLoc.lon,S.cache.lastLoc.lat]:null);
+  try{let u='https://photon.komoot.io/api/?limit=1&lang=en&q='+encodeURIComponent(e.place);if(c)u+='&lat='+c[1]+'&lon='+c[0];const j=await (await fetch(u)).json();const f=(j.features||[])[0];if(!f)return;
+    put('events',Object.assign({},S.events[id],{ll:f.geometry.coordinates,trav:null}));evTravel(id)}catch(err){}}
+async function evTravel(id){const e=S.events[id];if(!e||!e.ll)return;const c=meLL()||(S.cache.lastLoc?[S.cache.lastLoc.lon,S.cache.lastLoc.lat]:null);if(!c)return;
+  try{const j=await (await fetch('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+c[0]+','+c[1]+';'+e.ll[0]+','+e.ll[1]+'?overview=false')).json();const r=j.routes&&j.routes[0];if(!r)return;
+    put('events',Object.assign({},S.events[id],{trav:{s:r.duration,m:r.distance,at:Date.now()}}))}catch(err){}}
+let lvLast=0;
+function leaveTick(){if(Date.now()-lvLast<5*6e4)return;lvLast=Date.now();const now=Date.now();
+  Object.values(S.events).forEach(e=>{if(e.allDay||e.leave===false||!e.place)return;const st=evStart(e);if(st<now||st-now>36*36e5)return;if(!e.ll){evGeo(e.id);return}if(!e.trav||now-e.trav.at>(st-now<3*36e5?10:45)*6e4)evTravel(e.id)})}
+function nextLeave(){const now=Date.now();let best=null;Object.values(S.events).forEach(e=>{const lv=leaveAt(e);if(!lv||evStart(e)<now||lv-now>14*36e5)return;if(!best||lv<best.lv)best={e,lv}});return best}
+function leaveCard(){const n=nextLeave();if(!n)return'';const late=n.lv<Date.now();
+  return `<button class="card span2" id="hLeave" data-k="leave"><div class="lbl k-map">${I.map} ${late?'Leave now':'Leave by'}</div><div class="big num" style="font-size:30px;white-space:nowrap;${late?'color:var(--red)':''}">${late?'Now':fmtT(new Date(n.lv))}</div><div><span class="small">${esc(n.e.title)} at ${fmtHM(n.e.start)} · ${fmtSec(n.e.trav.s)} away</span></div></button>`}
+
+/* ---------- habits ---------- */
+const habGet=()=>cget('habits',{list:[]});
+function habStreak(h){let d=new Date();if(!h.days[dk(d)])d=addD(d,-1);let n=0;while(h.days[dk(d)]){n++;d=addD(d,-1)}return n}
+function habBest(h){const ks=Object.keys(h.days).filter(k=>h.days[k]).sort();let b=0,run=0,prev=null;ks.forEach(k=>{run=prev&&dk(addD(pk(prev),1))===k?run+1:1;b=Math.max(b,run);prev=k});return b}
+function habToggle(id,k){const g=habGet();const h=g.list.find(x=>x.id===id);if(!h)return;h.days=Object.assign({},h.days);if(h.days[k])delete h.days[k];else{h.days[k]=1;if(k===todayK()){buzz(15);const s=habStreak(h);if(s>1&&s%7===0){burst();notifyMini(s+' days in a row',h.name)}}}cset('habits',{list:g.list})}
+const HCOL=['#ff9f0a','#30d158','#0a84ff','#bf5af2','#ff375f','#40c8e0'];
+function rHabits(){const g=habGet(),t=todayK();
+  $('habits').innerHTML=vHead('Habits','habAdd')+(g.list.length?g.list.map(h=>{const s=habStreak(h);return `<div class="card hab" style="--hc:${h.color}"><div class="hrow"><button class="hck${h.days[t]?' on':''}" data-hd="${h.id}" aria-label="Done today">${I.check}</button><button class="grow" data-he="${h.id}" style="text-align:left"><div class="t">${esc(h.name)}</div><div class="small">${s?s+(s===1?' day':' days')+' in a row':'Start your streak today'} · best ${habBest(h)}</div></button><div class="hfl">${FLAME}<b class="num">${s}</b></div></div><div class="hweek">${[6,5,4,3,2,1,0].map(i=>{const d=addD(new Date(),-i),k=dk(d);return `<button class="${h.days[k]?'on':''}" data-hx="${h.id}" data-k="${k}"><span>${WD[d.getDay()][0]}</span><i></i></button>`}).join('')}</div></div>`}).join(''):`<div class="empty">Add a habit, like drinking water or reading, and check it off each day.</div>`)+`<button class="btn g" id="habAdd2" style="width:100%;margin-top:10px">${I.plus} Add a habit</button>`;
+  $('habAdd').onclick=$('habAdd2').onclick=()=>habSheet(null);
+  $('habits').querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>habToggle(b.dataset.hd,t));
+  $('habits').querySelectorAll('[data-hx]').forEach(b=>b.onclick=()=>habToggle(b.dataset.hx,b.dataset.k));
+  $('habits').querySelectorAll('[data-he]').forEach(b=>b.onclick=()=>habSheet(g.list.find(x=>x.id===b.dataset.he)));
+}
+function habSheet(h){const n=!h;h=h||{id:uid('h'),name:'',color:HCOL[habGet().list.length%HCOL.length],rem:'',days:{}};
+  openSheet(n?'New habit':'Edit habit',`<label class="f"><span>Habit</span><input class="in1" id="hbN" value="${esc(h.name)}" placeholder="Drink 8 glasses of water"></label>
+  <div class="f"><span>Color</span><div class="chips" id="hbC">${HCOL.map(c=>`<button type="button" class="chip${c===h.color?' on':''}" data-c="${c}" style="width:44px;padding:0;display:grid;place-items:center"><span class="cdot" style="width:20px;height:20px;border-radius:10px;background:${c}"></span></button>`).join('')}</div></div>
+  <label class="f"><span>Daily reminder (optional)</span><input class="in1" type="time" id="hbR" value="${esc(h.rem)}"></label><p class="note">The reminder skips days you already checked it off.</p>
+  ${n?'':'<button class="del" id="hbDel" type="button">Delete habit</button>'}`,()=>{const nm=val('hbN');if(!nm){$('hbN').focus();return false}
+    const g=habGet();const it=Object.assign({},h,{name:nm,color:($('hbC').querySelector('.on')||{}).dataset?.c||h.color,rem:val('hbR')});const i=g.list.findIndex(x=>x.id===h.id);if(i>=0)g.list[i]=it;else g.list.push(it);cset('habits',{list:g.list})});
+  $('hbC').onclick=e=>{const b=e.target.closest('[data-c]');if(b)$('hbC').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))};
+  if(!n)$('hbDel').onclick=()=>{cset('habits',{list:habGet().list.filter(x=>x.id!==h.id)});closeSheet()}}
+function habCard(){const g=habGet();if(!g.list.length)return'';const t=todayK();const dn=g.list.filter(h=>h.days[t]).length;const top=Math.max(...g.list.map(habStreak));
+  return `<button class="card" data-go="habits" data-k="habits"><div class="lbl" style="color:var(--c-plans)">${FLAME} Habits</div><div class="big num">${dn}/${g.list.length}</div><div class="small">done today · ${top} day streak</div></button>`}
+
+/* ---------- notes ---------- */
+const notGet=()=>cget('notes',{list:[]});
+function noteSave(it){const g=notGet();const i=g.list.findIndex(x=>x.id===it.id);it.at=Date.now();if(i>=0)g.list[i]=it;else g.list.unshift(it);cset('notes',{list:g.list})}
+function noteBody(n,max){if(n.check)return(n.items||[]).slice(0,max||99).map((x,i)=>`<label class="nck${x.d?' on':''}" data-ni="${n.id}" data-i="${i}"><span class="ck${x.d?' on':''}">${I.check}</span><span>${esc(x.t)}</span></label>`).join('');const lines=(n.text||'').split('\n');return `<p>${esc(lines.slice(0,max||99).join('\n'))}</p>`}
+function noteTick(id,i){const g=notGet();const n=g.list.find(x=>x.id===id);if(!n)return;n.items=n.items.map((x,k)=>k===+i?Object.assign({},x,{d:!x.d}):x);buzz(10);cset('notes',{list:g.list})}
+function bindNoteTicks(root){root.querySelectorAll('[data-ni]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();noteTick(b.dataset.ni,b.dataset.i)})}
+function rNotes(){const g=notGet();const l=g.list.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);
+  $('notes').innerHTML=vHead('Notes','ntAdd')+(l.length?`<div class="ngrid">${l.map(n=>`<div class="card note" data-ne="${n.id}">${n.pin?`<span class="npin">Pinned</span>`:''}<div class="t">${esc(n.title||(n.check?'Checklist':'Note'))}</div>${noteBody(n,8)}</div>`).join('')}</div>`:`<div class="empty">Jot down a quick note or make a checklist. Pin one to see it on Home.</div>`)+`<div style="display:flex;gap:10px;margin-top:10px"><button class="btn g grow" id="ntN">${I.plus} Note</button><button class="btn g grow" id="ntC">${I.check} Checklist</button></div>`;
+  $('ntAdd').onclick=$('ntN').onclick=()=>noteSheet(null,false);$('ntC').onclick=()=>noteSheet(null,true);
+  $('notes').querySelectorAll('[data-ne]').forEach(b=>b.onclick=()=>noteSheet(g.list.find(x=>x.id===b.dataset.ne)));bindNoteTicks($('notes'));
+}
+function noteSheet(n,check){const isNew=!n;n=n?JSON.parse(JSON.stringify(n)):{id:uid('n'),title:'',text:'',check:!!check,items:[],pin:false,at:Date.now()};
+  const itemsHTML=()=>n.items.map((x,i)=>`<div class="nrow"><button type="button" class="ck${x.d?' on':''}" data-ti="${i}">${I.check}</button><input class="in1" data-tx="${i}" value="${esc(x.t)}"><button type="button" class="x" data-tr="${i}">${I.x}</button></div>`).join('');
+  openSheet(isNew?(n.check?'New checklist':'New note'):'Edit',`<label class="f"><span>Title</span><input class="in1" id="ntT" value="${esc(n.title)}" placeholder="${n.check?'Groceries':'Ideas'}"></label>
+   ${n.check?`<div id="ntI">${itemsHTML()}</div><form id="ntF" class="addrow"><input class="in1" id="ntAddI" placeholder="Add an item" enterkeyhint="done"><button class="ib acc">${I.plus}</button></form>`:`<label class="f"><span>Note</span><textarea class="in1" id="ntX" style="min-height:180px">${esc(n.text)}</textarea></label>`}
+   <div class="list" style="margin-top:10px"><button class="setrow" id="ntPB" type="button"><span class="grow">Pin to Home</span><span class="sw${n.pin?' on':''}" id="ntP"></span></button></div>
+   ${isNew?'':'<button class="del" id="ntDel" type="button">Delete</button>'}`,()=>{
+     if(n.check){n.items=[...$('ntI').querySelectorAll('[data-tx]')].map((inp,i)=>({t:inp.value.trim(),d:n.items[i].d})).filter(x=>x.t);const extra=val('ntAddI');if(extra)n.items.push({t:extra,d:false})}else n.text=$('ntX').value;
+     n.title=val('ntT');n.pin=$('ntP').classList.contains('on');if(!n.title&&!n.text&&!n.items.length)return;noteSave(n)});
+  const bind=()=>{if(!n.check)return;const box=$('ntI');box.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{n.items[b.dataset.ti].d=!n.items[b.dataset.ti].d;b.classList.toggle('on')});box.querySelectorAll('[data-tx]').forEach(inp=>inp.oninput=()=>{n.items[inp.dataset.tx].t=inp.value});box.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{n.items.splice(+b.dataset.tr,1);box.innerHTML=itemsHTML();bind()})};
+  bind();if(n.check)$('ntF').onsubmit=e=>{e.preventDefault();const t=val('ntAddI');if(!t)return;n.items.push({t,d:false});$('ntAddI').value='';$('ntI').innerHTML=itemsHTML();bind()};
+  $('ntPB').onclick=()=>$('ntP').classList.toggle('on');
+  if(!isNew)$('ntDel').onclick=()=>{cset('notes',{list:notGet().list.filter(x=>x.id!==n.id)});closeSheet()};
+  if(isNew)setTimeout(()=>{const f=$(n.check?'ntAddI':'ntX');f&&f.focus()},350);
+}
+function noteCards(){return notGet().list.filter(n=>n.pin).slice(0,2).map(n=>`<div class="card span2 note" data-k="notes" data-go="notes"><div class="lbl" style="color:var(--c-wall)">${NOTE} ${esc(n.title||(n.check?'Checklist':'Note'))}</div>${noteBody(n,5)}</div>`).join('')}
+
+/* ---------- budget ---------- */
+const monGet=()=>cget('money',{budget:0,start:0,list:[]});
+function weekStart(d){const m=monGet();const x=new Date(d||Date.now());x.setHours(0,0,0,0);const back=(x.getDay()-m.start+7)%7;return+addD(x,-back)}
+const MCAT=[['food','Food'],['gas','Gas'],['shop','Shopping'],['fun','Fun'],['bills','Bills'],['other','Other']];
+function weekSpent(ws){return monGet().list.filter(x=>x.at>=ws&&x.at<ws+7*864e5).reduce((s,x)=>s+(+x.amt||0),0)}
+let monCat='food';
+function rMoney(){const m=monGet(),ws=weekStart(),sp=weekSpent(ws),left=m.budget-sp,fr=m.budget?Math.max(0,Math.min(1,sp/m.budget)):0;
+  const items=m.list.filter(x=>x.at>=ws).sort((a,b)=>b.at-a.at);const weeks=[3,2,1,0].map(i=>{const w=ws-i*7*864e5;return{w,s:weekSpent(w)}});const mx=Math.max(m.budget,...weeks.map(x=>x.s),1);
+  $('money').innerHTML=vHead('Budget')+`<div class="card mring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--field)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${left<0?'var(--red)':'var(--c-map)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(314*fr).toFixed(1)} 400" transform="rotate(-90 60 60)"/></svg><div><div class="small">${m.budget?(left<0?'Over budget by':'Left this week'):'Spent this week'}</div><div class="big num" style="${left<0?'color:var(--red)':''}">${money(m.budget?Math.abs(left):sp)}</div><div class="small">${m.budget?money(sp)+' of '+money(m.budget)+' spent':'Set a weekly budget below'}</div></div></div>
+  <form class="card mform" id="mF"><div class="row2"><input class="in1" id="mA" inputmode="decimal" placeholder="$0.00"><input class="in1" id="mW" placeholder="What for"></div><div class="chips" id="mC">${MCAT.map(([k,l])=>`<button type="button" class="chip${k===monCat?' on':''}" data-c="${k}">${l}</button>`).join('')}</div><button class="btn go" style="width:100%">Add spending</button></form>
+  <h2>This week</h2>${items.length?`<div class="list">${items.map(x=>`<div class="it"><span class="grow"><span class="t" style="display:block">${esc(x.what||(MCAT.find(c=>c[0]===x.cat)||[0,'Other'])[1])}</span><span class="s">${esc((MCAT.find(c=>c[0]===x.cat)||[0,'Other'])[1])} · ${dayName(new Date(x.at))}</span></span><b class="num">${money(x.amt)}</b><button class="x" data-md="${x.id}" aria-label="Delete">${I.x}</button></div>`).join('')}</div>`:`<div class="empty">Nothing spent yet this week.</div>`}
+  <h2>Last 4 weeks</h2><div class="card wbars">${weeks.map((x,i)=>`<div><div class="wb"><i style="height:${(x.s/mx*100).toFixed(0)}%;${m.budget&&x.s>m.budget?'background:var(--red)':''}"></i>${m.budget?`<u style="bottom:${(m.budget/mx*100).toFixed(0)}%"></u>`:''}</div><b class="num">${money(x.s)}</b><span class="small">${i===3?'This week':MON[new Date(x.w).getMonth()].slice(0,3)+' '+new Date(x.w).getDate()}</span></div>`).join('')}</div>
+  <div class="list" style="margin-top:14px"><button class="setrow" id="mB"><span class="grow">Weekly budget</span><span class="mute">${m.budget?money(m.budget):'Not set'}</span></button><button class="setrow" id="mS"><span class="grow">Week starts on</span><span class="mute">${m.start?'Monday':'Sunday'}</span></button></div>`;
+  $('mC').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;monCat=b.dataset.c;$('mC').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))};
+  $('mF').onsubmit=e=>{e.preventDefault();const a=parseFloat(val('mA').replace(/[^0-9.]/g,''));if(!a){$('mA').focus();return}const g=monGet();g.list.push({id:uid('m'),amt:Math.round(a*100)/100,what:val('mW'),cat:monCat,at:Date.now()});cset('money',{list:g.list.slice(-1500)});buzz(12)};
+  $('money').querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>cset('money',{list:monGet().list.filter(x=>x.id!==b.dataset.md)}));
+  $('mB').onclick=()=>openSheet('Weekly budget',`<label class="f"><span>Amount for each week</span><input class="in1" id="mBi" inputmode="decimal" value="${m.budget||''}" placeholder="$200"></label>`,()=>cset('money',{budget:Math.max(0,parseFloat(val('mBi').replace(/[^0-9.]/g,''))||0)}));
+  $('mS').onclick=()=>cset('money',{start:m.start?0:1});
+}
+function moneyCard(){const m=monGet();if(!m.budget&&!m.list.length)return'';const sp=weekSpent(weekStart()),left=m.budget-sp;
+  return `<button class="card" data-go="money" data-k="money"><div class="lbl" style="color:var(--c-map)">${COIN} Budget</div><div class="big num" style="font-size:26px;${left<0?'color:var(--red)':''}">${money(m.budget?Math.abs(left):sp)}</div><div class="small">${m.budget?(left<0?'over this week':'left this week'):'spent this week'}</div></button>`}
+
+/* ---------- focus timer ---------- */
+const pmGet=()=>cget('pomo',{len:25,brk:5,silence:true,mode:'work',endAt:0,left:0,log:[]});
+const pmRun=()=>{const p=pmGet();return p.endAt>Date.now()};
+const pmSilent=()=>{const p=pmGet();return p.silence&&p.mode==='work'&&p.endAt>Date.now()};
+let HELD=[];
+function pmStart(mode){const p=pmGet();const min=mode==='brk'?p.brk:p.len;cset('pomo',{mode:mode==='brk'?'brk':'work',endAt:Date.now()+min*6e4,left:0});if(mode!=='brk'&&p.silence)nat('dnd',true);buzz(15)}
+function pmStop(){cset('pomo',{endAt:0,left:0});nat('dnd',false);flushHeld()}
+function pmPause(){const p=pmGet();if(p.endAt)cset('pomo',{left:p.endAt-Date.now(),endAt:0});else if(p.left)cset('pomo',{endAt:Date.now()+p.left,left:0})}
+function flushHeld(){const h=HELD;HELD=[];if(h.length)notify({title:h.length+(h.length===1?' alert':' alerts')+' while you focused',sub:h.map(n=>n.title).join(', '),color:'var(--c-clock)',icon:I.bell,ms:9000})}
+function pmCheck(){const p=pmGet();if(!p.endAt||Date.now()<p.endAt)return;
+  if(p.mode==='work'){const log=(p.log||[]).concat([{at:Date.now(),min:p.len}]).slice(-400);cset('pomo',{endAt:0,left:0,log});nat('dnd',false);burst();
+    notify({title:'Focus block done',sub:'Nice work. Take a '+p.brk+' minute break.',color:'var(--c-clock)',icon:TARGET,ms:15000,actions:[{label:'Skip break',fn:()=>pmStart('work')},{label:'Start break',p:true,fn:()=>pmStart('brk')}]});flushHeld()}
+  else{cset('pomo',{endAt:0,left:0});notify({title:'Break is over',sub:'Ready for another focus block?',color:'var(--c-clock)',icon:TARGET,ms:15000,actions:[{label:'Not now'},{label:'Start focus',p:true,fn:()=>pmStart('work')}]})}}
+function pmToday(){const t=new Date();t.setHours(0,0,0,0);return(pmGet().log||[]).filter(x=>x.at>=+t)}
+function rPomo(){const p=pmGet(),run=p.endAt>Date.now(),paused=!run&&p.left>0;const tot=(p.mode==='brk'?p.brk:p.len)*6e4;const left=run?p.endAt-Date.now():paused?p.left:tot;const fr=Math.max(0,Math.min(1,left/tot));const td=pmToday();
+  const dndRow=NATIVE?`<button class="setrow" id="pmD"><span class="grow">Do Not Disturb access<div class="small">${nat('dndOk')?'Allowed. Calls and texts stay quiet during focus blocks.':'Tap to allow it, so focus blocks can silence your phone'}</div></span>${nat('dndOk')?'':I.right}</button>`:'';
+  $('pomo').innerHTML=vHead('Focus timer')+`<div class="tring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--card)" stroke-width="12"/><circle id="pmRing" cx="100" cy="100" r="88" fill="none" stroke="${p.mode==='brk'?'var(--c-map)':'var(--c-clock)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(553*fr).toFixed(1)} 600" transform="rotate(-90 100 100)"/></svg><div class="c"><div><div class="num" id="pmLeft">${fmtDur(left)}</div><div class="small">${p.mode==='brk'?'Break':'Focus'}${paused?' · paused':''}</div></div></div></div>
+  <div class="cbtns">${run||paused?`<button class="rb" id="pmX">Stop</button><button class="rb ${run?'stop':'go'}" id="pmP">${run?'Pause':'Resume'}</button>`:`<button class="rb" id="pmB">Break</button><button class="rb go" id="pmG">Start</button>`}</div>
+  <h2>Focus length</h2><div class="chips">${[15,25,45,60].map(m=>`<button class="chip${p.len===m?' on':''}" data-pl="${m}">${m} min</button>`).join('')}</div>
+  <h2>Break length</h2><div class="chips">${[5,10,15].map(m=>`<button class="chip${p.brk===m?' on':''}" data-pb="${m}">${m} min</button>`).join('')}</div>
+  <div class="list" style="margin-top:14px"><button class="setrow" id="pmS"><span class="grow">Silence notifications while focusing</span><span class="sw${p.silence?' on':''}"></span></button>${dndRow}</div>
+  <p class="note">${td.length} focus ${td.length===1?'block':'blocks'} today · ${td.reduce((s,x)=>s+x.min,0)} minutes. Alarms still ring.</p>`;
+  if($('pmG'))$('pmG').onclick=()=>pmStart('work');if($('pmB'))$('pmB').onclick=()=>pmStart('brk');if($('pmX'))$('pmX').onclick=pmStop;if($('pmP'))$('pmP').onclick=pmPause;
+  $('pomo').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>cset('pomo',{len:+b.dataset.pl}));$('pomo').querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>cset('pomo',{brk:+b.dataset.pb}));
+  $('pmS').onclick=()=>cset('pomo',{silence:!p.silence});if($('pmD'))$('pmD').onclick=()=>{if(!nat('dndOk'))nat('openDnd')};
+}
+function pmTick(){if(VIEW!=='pomo'||!$('pmLeft'))return;const p=pmGet();if(!p.endAt)return;const tot=(p.mode==='brk'?p.brk:p.len)*6e4,left=Math.max(0,p.endAt-Date.now());$('pmLeft').textContent=fmtDur(left);$('pmRing').setAttribute('stroke-dasharray',(553*left/tot).toFixed(1)+' 600')}
+
+/* ---------- sleep ---------- */
+const slGet=()=>cget('sleep',{on:false,bed:'22:30',wake:'06:30',days:[0,1,2,3,4,5,6],wind:30,log:[],now:0});
+function slApply(){const s=slGet();if(s.on)put('alarms',Object.assign({},S.alarms.sleepwake||{},{id:'sleepwake',time:s.wake,label:'Wake up',days:s.days,on:true,last:''}));else if(S.alarms.sleepwake)del('alarms','sleepwake')}
+const slHrs=x=>(x.e-x.s)/36e5;
+function rSleep(){const s=slGet();const log=(s.log||[]).slice(-7);const avg=log.length?log.reduce((a,x)=>a+slHrs(x),0)/log.length:0;const mx=Math.max(9,...log.map(slHrs));
+  $('sleep').innerHTML=vHead('Sleep')+`<div class="card slhero">${s.now?`<div class="small">Sleeping since ${fmtT(new Date(s.now))}</div><div class="big num">${fmtSec((Date.now()-s.now)/1000)}</div><button class="btn go" id="slW" style="width:100%;margin-top:10px">I'm awake</button>`:`<div class="small">${s.on?'Bedtime '+fmtHM(s.bed)+' · wake up '+fmtHM(s.wake):'Set a bedtime to get wind-down and bedtime alerts'}</div><button class="btn go" id="slS" style="width:100%;margin-top:10px">${BED} Going to sleep</button>`}</div>
+  <h2>Schedule</h2><div class="list"><button class="setrow" id="slOn"><span class="grow">Sleep schedule</span><span class="sw${s.on?' on':''}"></span></button></div>
+  <div class="row2" style="margin-top:10px"><label class="f"><span>Bedtime</span><input class="in1" type="time" id="slB" value="${esc(s.bed)}"></label><label class="f"><span>Wake up</span><input class="in1" type="time" id="slK" value="${esc(s.wake)}"></label></div>
+  <div class="f"><span>Days</span><div class="chips" id="slD">${WD.map((d,i)=>`<button type="button" class="chip${s.days.includes(i)?' on':''}" data-d="${i}" style="width:44px;padding:0">${d[0]}</button>`).join('')}</div></div>
+  <div class="f"><span>Wind-down reminder</span><div class="chips" id="slWd">${[0,15,30,45,60].map(m=>`<button type="button" class="chip${s.wind===m?' on':''}" data-w="${m}">${m?m+' min before':'Off'}</button>`).join('')}</div></div>
+  <p class="note">Turning this on adds a "Wake up" alarm on the days you pick.</p>
+  <h2>Last nights</h2>${log.length?`<div class="card wbars sl">${log.map(x=>`<div><div class="wb"><i style="height:${(slHrs(x)/mx*100).toFixed(0)}%"></i></div><b class="num">${slHrs(x).toFixed(1)}h</b><span class="small">${WD[new Date(x.e).getDay()].slice(0,3)}</span></div>`).join('')}</div><p class="note">Average ${avg.toFixed(1)} hours a night.</p>`:`<div class="empty">Tap Going to sleep at night and I'm awake in the morning to log your sleep.</div>`}`;
+  const save=o=>{cset('sleep',o);setTimeout(slApply,30)};
+  if($('slS'))$('slS').onclick=()=>{cset('sleep',{now:Date.now()});buzz(12)};
+  if($('slW'))$('slW').onclick=()=>{const x=slGet();const e=Date.now();if(e-x.now>20*6e4)cset('sleep',{now:0,log:(x.log||[]).concat([{s:x.now,e}]).slice(-120)});else cset('sleep',{now:0});notifyMini('Good morning','You slept '+((e-x.now)/36e5).toFixed(1)+' hours')};
+  $('slOn').onclick=()=>save({on:!s.on});$('slB').onchange=()=>save({bed:val('slB')||s.bed});$('slK').onchange=()=>save({wake:val('slK')||s.wake});
+  $('slD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;const ds=s.days.includes(d)?s.days.filter(x=>x!==d):s.days.concat([d]);save({days:ds})};
+  $('slWd').onclick=e=>{const b=e.target.closest('[data-w]');if(b)save({wind:+b.dataset.w})};
+}
+
+/* ---------- birthdays and countdowns ---------- */
+const dayGet=()=>cget('days',{list:[]});
+function nextDay(c){if(!c.date)return null;const t=new Date();t.setHours(0,0,0,0);let d=pk(c.date);if(c.yearly){d=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(d<t)d=new Date(t.getFullYear()+1,d.getMonth(),d.getDate())}return d<t?null:d}
+function daysTo(c){const t=new Date();t.setHours(0,0,0,0);const d=c.yearly?nextDay(c):pk(c.date);return Math.round((d-t)/864e5)}
+const dLbl=n=>n===0?'Today':n===1?'Tomorrow':n>0?'In '+n+' days':Math.abs(n)+(n===-1?' day ago':' days ago');
+function rDays(){const l=dayGet().list.slice().sort((a,b)=>{const x=daysTo(a),y=daysTo(b);return(x<0)-(y<0)||Math.abs(x)-Math.abs(y)});
+  $('days').innerHTML=vHead('Countdowns','dyAdd')+(l.length?`<div class="list">${l.map(c=>{const n=daysTo(c);return `<button class="it" data-dy="${c.id}" style="text-align:left"><span class="cnum${n===0?' now':''}"><b class="num">${Math.abs(n)}</b><small>${n===0?'today':Math.abs(n)===1?'day':'days'}</small></span><span class="grow"><span class="t" style="display:block">${esc(c.name)}</span><span class="s">${dLbl(n)} · ${(c.yearly?nextDay(c):pk(c.date)).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}${c.yearly?' · every year':''}</span></span></button>`}).join('')}</div>`:`<div class="empty">Add birthdays and big days to count down to them on Home.</div>`)+`<button class="btn g" id="dyAdd2" style="width:100%;margin-top:10px">${I.plus} Add a day</button>`;
+  $('dyAdd').onclick=$('dyAdd2').onclick=()=>daySheet(null);$('days').querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>daySheet(dayGet().list.find(x=>x.id===b.dataset.dy)))}
+function daySheet(c){const n=!c;c=c||{id:uid('d'),name:'',date:dk(addD(new Date(),30)),yearly:false};
+  openSheet(n?'New countdown':'Edit countdown',`<label class="f"><span>Name</span><input class="in1" id="dyN" value="${esc(c.name)}" placeholder="Mom's birthday"></label><label class="f"><span>Date</span><input class="in1" type="date" id="dyD" value="${esc(c.date)}"></label>
+  <div class="list"><button class="setrow" id="dyYB" type="button"><span class="grow">Every year<div class="small">Turn on for birthdays and anniversaries</div></span><span class="sw${c.yearly?' on':''}" id="dyY"></span></button></div><p class="note">You get an alert at 9 AM the day before and on the day.</p>
+  ${n?'':'<button class="del" id="dyDel" type="button">Delete</button>'}`,()=>{const nm=val('dyN');if(!nm){$('dyN').focus();return false}const g=dayGet();const it=Object.assign({},c,{name:nm,date:val('dyD')||c.date,yearly:$('dyY').classList.contains('on')});const i=g.list.findIndex(x=>x.id===c.id);if(i>=0)g.list[i]=it;else g.list.push(it);cset('days',{list:g.list})});
+  $('dyYB').onclick=()=>$('dyY').classList.toggle('on');if(!n)$('dyDel').onclick=()=>{cset('days',{list:dayGet().list.filter(x=>x.id!==c.id)});closeSheet()}}
+function daysCard(){const l=dayGet().list.filter(c=>daysTo(c)>=0).sort((a,b)=>daysTo(a)-daysTo(b)).slice(0,3);if(!l.length)return'';
+  return `<button class="card span2" data-go="days" data-k="days"><div class="lbl" style="color:var(--c-cal)">${GIFT} Countdowns</div>${l.map(c=>{const n=daysTo(c);return `<div style="display:flex;align-items:center;gap:10px;padding:3px 0"><span style="flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span><span class="${n===0?'':'mute'} num" style="${n===0?'color:var(--c-cal);font-weight:700':''}">${dLbl(n)}</span></div>`}).join('')}</button>`}
+
+/* ---------- weekly review ---------- */
+function weekData(){const end=Date.now(),st=new Date();st.setHours(0,0,0,0);const start=+addD(st,-6);const inR=t=>t>=start&&t<=end;
+  const todos=Object.values(S.todos).filter(t=>t.done&&inR(t.doneAt||0)).length;const rems=Object.values(S.reminders).filter(r=>r.done&&inR(r.doneAt||0)).length;
+  const habs=habGet().list.map(h=>{let n=0;for(let i=0;i<7;i++)if(h.days[dk(addD(st,-i))])n++;return{name:h.name,n,s:habStreak(h),c:h.color}});
+  const hist=(stGet().hist||[]).filter(x=>pk(x.day)>=start);const stAll=hist.filter(x=>x.n&&x.d>=x.n).length,stDays=hist.filter(x=>x.n).length;
+  const pm=(pmGet().log||[]).filter(x=>inR(x.at));const sl=(slGet().log||[]).filter(x=>inR(x.e));const slAvg=sl.length?sl.reduce((a,x)=>a+slHrs(x),0)/sl.length:0;
+  const spent=monGet().list.filter(x=>inR(x.at)).reduce((a,x)=>a+(+x.amt||0),0);const tr=getTrips().filter(x=>inR(x.end));
+  return{start,todos,rems,habs,stAll,stDays,pm:pm.length,pmMin:pm.reduce((a,x)=>a+x.min,0),slAvg,sl:sl.length,spent,budget:monGet().budget,trips:tr.length,tripM:tr.reduce((a,x)=>a+x.m,0)}}
+function rReview(){const w=weekData();const s=new Date(w.start);
+  const tile=(n,l,c)=>`<div class="card rv" style="--rc:${c}"><b class="num">${n}</b><span>${l}</span></div>`;
+  $('review').innerHTML=vHead('Your week')+`<p class="mute" style="margin:-4px 0 14px">${MON[s.getMonth()].slice(0,3)} ${s.getDate()} to today</p>
+  <div class="grid">${tile(w.todos,'to-dos finished','var(--c-plans)')}${tile(w.rems,'reminders done','var(--c-rem)')}${tile(w.pm,w.pmMin+' focus minutes','var(--c-clock)')}${tile(w.sl?w.slAvg.toFixed(1)+'h':'–','average sleep','var(--c-home)')}${tile(money(w.spent),w.budget?'spent of '+money(w.budget*1)+' a week':'spent','var(--c-map)')}${tile(w.trips,w.trips?fmtDist(w.tripM)+' traveled':'trips','var(--c-wx)')}</div>
+  <h2>Screen time</h2><div class="card"><div style="font-weight:600">${w.stDays?w.stAll+' of '+w.stDays+' days with every task done':'No screen time days yet'}</div><div class="small">Each day you finish all your tasks earns 5 hours of screen time.</div></div>
+  <h2>Habits</h2>${w.habs.length?`<div class="list">${w.habs.map(h=>`<div class="it"><span class="cdot" style="background:${h.c}"></span><span class="grow t">${esc(h.name)}</span><span class="mute">${h.n}/7 days · ${h.s} in a row</span></div>`).join('')}</div>`:`<div class="empty">No habits yet.</div>`}`}
+function reviewCard(){if(new Date().getDay()!==0)return'';const w=weekData();return `<button class="card span2" data-go="review" data-k="review"><div class="lbl" style="color:var(--c-rem)">${CHART} Your week in review</div><div style="font-weight:600">${w.todos} to-dos finished · ${w.pm} focus blocks · ${w.habs.reduce((a,h)=>a+h.n,0)} habit check-ins</div><div class="small">Tap to see the whole week</div></button>`}
+
+/* ---------- trip history ---------- */
+function rTrips(){const l=getTrips();const now=new Date();const wk=weekStart();const mo=+new Date(now.getFullYear(),now.getMonth(),1);
+  const sum=f=>l.filter(f).reduce((a,x)=>a+x.m,0);let lastDay='';
+  $('trips').innerHTML=vHead('Trip history')+`<div class="grid">${[['This week',sum(x=>x.end>=wk),l.filter(x=>x.end>=wk).length],['This month',sum(x=>x.end>=mo),l.filter(x=>x.end>=mo).length]].map(([n,m,c])=>`<div class="card rv" style="--rc:var(--c-wx)"><b class="num">${fmtDist(m)}</b><span>${n} · ${c} ${c===1?'trip':'trips'}</span></div>`).join('')}</div>
+  ${l.length?l.slice(0,120).map(t=>{const d=dayName(new Date(t.end));const hd=d!==lastDay?`<h2>${d}</h2>`:'';lastDay=d;return hd+`<div class="card trip"><span class="pdot k-${t.mode==='walk'?'park':t.mode==='bike'?'health':'car'}">${I.map}</span><div class="grow"><div class="t">${esc(t.to)}</div><div class="small">${fmtT(new Date(t.start))} to ${fmtT(new Date(t.end))} · ${fmtSec((t.end-t.start)/1000)} · ${fmtDist(t.m)}${t.arrived?'':' · ended early'}</div></div></div>`}).join(''):`<div class="empty" style="margin-top:20px">Trips you take with directions in Necessity show up here.</div>`}
+  ${l.length?`<button class="del" id="trClr" style="margin-top:16px">Clear trip history</button>`:''}`;
+  if($('trClr'))$('trClr').onclick=()=>openSheet('Clear trip history?',`<p>This removes all ${l.length} trips from this phone.</p>`,()=>{put('cache',{id:'trips',list:[]})},'Clear')}
+
+/* ---------- weather alerts ---------- */
+function wxAlerts(raw,lat,lon){const on=P().wxAlerts!==false;
+  if(NATIVE&&typeof NATIVE.wxSet==='function'){nat('wxUnit',P().unit==='C');nat('wxSet',lat,lon,on);if(on)nat('wxCheck');return}
+  if(!on||!raw||!raw.hourly)return;const now=Date.now();const f=cget('wxf',{keys:[]});const out=[];const day=todayK();
+  const hrs=raw.hourly.time.map((t,i)=>({t:new Date(t).getTime(),c:raw.hourly.weather_code[i]})).filter(h=>h.t>=now-36e5&&h.t<now+12*36e5);
+  const st=hrs.find(h=>h.c>=95);if(st)out.push(['storm','Storms likely around '+fmtT(new Date(st.t)),'Plan to stay inside if you can.']);
+  const sn=hrs.find(h=>[73,75,86,66,67].includes(h.c));if(sn)out.push(['snow',(sn.c===66||sn.c===67?'Freezing rain':'Heavy snow')+' around '+fmtT(new Date(sn.t)),'Roads may be slick.']);
+  const hr=new Date().getHours(),lo=raw.daily.temperature_2m_min[hr<20?0:1],hi=raw.daily.temperature_2m_max[0];
+  if(lo<=32)out.push(['freeze','Freezing tonight, low of '+tmp(lo)+'°','Cover plants and bring pets inside.']);
+  if(hi>=95&&hr<15)out.push(['hot','Very hot today, up to '+tmp(hi)+'°','Drink water and stay in the shade.']);
+  out.forEach(([k,t,b])=>{const key=day+k;if(f.keys.includes(key))return;f.keys.push(key);notify({title:t,sub:b,color:'var(--c-wx)',icon:I.sun,ms:12000,actions:[{label:'OK'},{label:'Weather',p:true,fn:()=>go('wx')}]})});
+  if(out.length)cset('wxf',{keys:f.keys.slice(-40)});
+}
+
+/* ---------- home-screen widgets + lock-screen card (Android app) ---------- */
+let lastW='',lastG='';
+function widgetData(){
+  let trip={t:'No trips planned',s:'Add a place to a calendar event to get leave-by alerts'};
+  if(G!==null&&R){const r=remain();trip={t:'Driving to '+R.name,s:'Arriving about '+fmtT(new Date(Date.now()+r.ds*1000))+' · '+fmtDist(r.dm)+' left'}}
+  else{const n=nextLeave();if(n)trip={t:(n.lv<Date.now()?'Leave now':'Leave by '+fmtT(new Date(n.lv)))+' for '+n.e.title,s:fmtSec(n.e.trav.s)+' away · starts at '+fmtHM(n.e.start)};else if(S.cache.parking)trip={t:'Your car is parked',s:'Parked '+whenLbl(S.cache.parking.at)}}
+  const up=upcoming()[0];const r0=Object.values(S.reminders).filter(r=>!r.done).sort((a,b)=>a.at-b.at)[0];const td=Object.values(S.todos).filter(t=>!t.done).length;
+  const task=up?up.t+' · '+(up.date===todayK()?'':dayName(pk(up.date))+' ')+(up.start?fmtHM(up.start):'all day'):r0?r0.title+' · '+whenLbl(r0.at):td?td+' to-dos left':'Nothing coming up';
+  const w=S.cache.weather;const wx=w?tmp(w.temp)+'° '+w.condition+' · H '+tmp(w.high)+'° L '+tmp(w.low)+'°':'Open Necessity to load the weather';
+  return{trip,today:{task,wx,todo:td?td+(td===1?' to-do left':' to-dos left'):'All to-dos done'}};
+}
+function pushWidgets(){if(!NATIVE)return;const d=widgetData();const j=JSON.stringify(d);if(j!==lastW){lastW=j;nat('setWidget',j)}
+  const on=!!P().glance;const g=on?JSON.stringify([d.today.task,d.today.wx+' · '+d.today.todo]):'off';if(g!==lastG){lastG=g;nat('glance',on,on?d.today.task:'',on?d.today.wx+' · '+d.today.todo:'')}}
+
+/* ---------- backup ---------- */
+function backupNow(){const d=new Date();const name='Necessity-backup-'+dk(d)+'.json';const txt=JSON.stringify({app:'necessity',v:1,at:Date.now(),data:S});
+  if(NATIVE&&typeof NATIVE.saveFile==='function'){const ok=nat('saveFile',name,txt);notifyMini(ok?'Backup saved':"The backup didn't save",ok?'In your Downloads folder as '+name:'Try again');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);notifyMini('Backup saved',name)}
+function restorePick(){const inp=document.createElement('input');inp.type='file';inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(e){notifyMini("That file isn't a Necessity backup",'');return}
+  if(!j||j.app!=='necessity'||!j.data){notifyMini("That file isn't a Necessity backup",'');return}
+  openSheet('Restore this backup?',`<p>This replaces everything in Necessity on this phone with the backup from ${esc(whenLbl(j.at))}.</p>`,()=>{KINDS.forEach(k=>S[k]=j.data[k]||{});KINDS.forEach(k=>Object.keys(S[k]).forEach(id=>pend.add(k+'/'+id)));saveLocal();lastPlan='';renderSoon();notifyMini('Backup restored','')},'Restore')};
+  document.body.appendChild(inp);inp.click();setTimeout(()=>inp.remove(),60000)}
 
 /* ================= LIVE + ALERT ENGINE ================= */
 function liveState(){
   const t=clk().timer,w=clk().sw;
+  {const p=pmGet();if(p.endAt>Date.now()&&VIEW!=='pomo')return{color:'var(--c-clock)',icon:TARGET,text:fmtDur(p.endAt-Date.now()),go:()=>go('pomo')}}
   {const st=stGet();const l=st.until-Date.now();if(st.on&&st.items.length&&l>0&&l<10*6e4&&VIEW!=='focus')return{color:'var(--red)',icon:I.timer,text:fmtDur(l)+' left',go:()=>go('focus')}}
   if(G!==null&&R&&VIEW!=='map'){const s=R.steps[G+1]||R.steps[G];return{color:'var(--c-map)',icon:tIcon(s.turn),text:ME?fmtDist(dist(meLL(),s.loc)):s.distance,go:()=>go('map')}}
   if(t&&t.endAt&&!(VIEW==='clock'&&clkTab==='tm'))return{color:'var(--c-clock)',icon:I.timer,text:fmtDur(tmLeft()),go:()=>{clkTab='tm';go('clock')}};
@@ -1722,13 +2208,15 @@ function liveState(){
 }
 function snoozeRem(r,min){put('reminders',Object.assign({},S.reminders[r.id]||r,{at:Date.now()+min*6e4,fired:false,done:false}))}
 let lastMin='';
-function checkAlerts(){
+let ALERTING=false;
+function checkAlerts(){pmCheck();ALERTING=true;try{checkAlerts0();xCheck()}finally{ALERTING=false}leaveTick()}
+function checkAlerts0(){
   const now=new Date(),ms=+now,nk=dk(now),hhmm=pad(now.getHours())+':'+pad(now.getMinutes());
   const dueR=Object.values(S.reminders).filter(r=>!r.done&&!r.fired&&r.at<=ms);
   const missed=dueR.filter(r=>ms-r.at>5*6e4);
   dueR.forEach(r=>{S.reminders[r.id].fired=true;sync('reminders',r.id)});
   if(missed.length>1)notify({title:missed.length+' reminders while you were away',sub:missed.map(r=>r.title).join(', '),detail:missed.map(r=>'• '+r.title+' ('+whenLbl(r.at)+')').join('\n'),color:'var(--c-rem)',icon:I.rem,actions:[{label:'Open',p:true,fn:()=>go('rem')}]});
-  dueR.filter(r=>missed.length<=1||ms-r.at<=5*6e4).forEach(r=>notify({title:r.title,sub:'Reminder · '+fmtT(new Date(r.at)),detail:r.note||'',color:'var(--c-rem)',icon:I.rem,ms:9000,actions:[{label:'10 min later',fn:()=>snoozeRem(r,10)},{label:'Done',p:true,fn:()=>put('reminders',Object.assign({},S.reminders[r.id],{done:true}))}]}));
+  dueR.filter(r=>missed.length<=1||ms-r.at<=5*6e4).forEach(r=>notify({title:r.title,sub:'Reminder · '+fmtT(new Date(r.at)),detail:r.note||'',color:'var(--c-rem)',icon:I.rem,ms:9000,actions:[{label:'10 min later',fn:()=>snoozeRem(r,10)},{label:'Done',p:true,fn:()=>put('reminders',Object.assign({},S.reminders[r.id],{done:true,doneAt:Date.now()}))}]}));
   // events
   Object.values(S.events).forEach(e=>{if(e.alert===undefined||e.alert<0||e.allDay)return;const d=pk(e.date);const[h,m]=(e.start||'09:00').split(':').map(Number);d.setHours(h,m,0,0);const at=+d-e.alert*6e4;if(ms>=at&&ms-at<10*6e4&&e.fired!==e.date+e.start){S.events[e.id].fired=e.date+e.start;sync('events',e.id);notify({title:e.title,sub:(e.alert?'In '+(e.alert>=60?e.alert/60+' hr':e.alert+' min'):'Starting now')+' · '+fmtHM(e.start),detail:e.notes||'',color:'var(--c-cal)',icon:I.cal2,ms:9000,actions:[{label:'Open calendar',fn:()=>{calSel=e.date;go('cal')}},{label:'OK',p:true}]})}});
   // blocks
@@ -1742,7 +2230,7 @@ function checkAlerts(){
   const t=clk().timer;if(t&&t.endAt&&ms>=t.endAt){setClk({timer:null});notify({title:"Time's up",sub:'Timer · '+fmtDur(t.dur),color:'var(--c-clock)',icon:I.timer,sticky:true,actions:[{label:'Again',fn:()=>startTimer(t.dur)},{label:'Stop',p:true}]})}
 }
 function tick(){
-  checkAlerts();stCheck();
+  checkAlerts();stCheck();pmTick();
   if(VIEW==='focus'&&$('fLeft')&&stGet().on){$('fLeft').textContent=stLeftTxt();const st=stGet();const fr=Math.min(1,Math.max(0,st.until-Date.now())/(5*36e5));const r=$('fRing');if(r)r.setAttribute('stroke-dasharray',(540*fr).toFixed(1)+' 600')}
   if(VIEW==='home'&&$('hSt')&&stGet().on)$('hSt').textContent=stLeftTxt();
   if(VIEW==='home'&&P().hclock==='analog')miniTick();
@@ -1769,6 +2257,7 @@ function start(d){
   go(stLocked()?'lock':(d.view&&$('v-'+d.view)?d.view:'home'));syncNative();
   if(d.todo)$('todoIn').value=d.todo;if(d.rem)$('remIn').value=d.rem;if(d.map)$('mapIn').value=d.map;
   checkAlerts();
+  {const w=S.cache.weather;if(w&&w.lat!=null)nat('wxSet',w.lat,w.lon,P().wxAlerts!==false)}
 }
 try{hot&&hot.snapshot&&hot.snapshot(()=>({view:VIEW,planTab,clkTab,todo:$('todoIn').value,rem:$('remIn').value,map:$('mapIn').value}))}catch(e){}
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});

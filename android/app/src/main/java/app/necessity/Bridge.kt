@@ -172,6 +172,67 @@ class Bridge(private val act: MainActivity) {
     @JavascriptInterface
     fun stopLoc() { act.runOnUiThread { act.loc.stop() } }
 
+    @JavascriptInterface
+    fun share(text: String) {
+        act.runOnUiThread {
+            try {
+                val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                act.startActivity(Intent.createChooser(i, "Share"))
+            } catch (e: Exception) { }
+        }
+    }
+
+    @JavascriptInterface
+    fun dndOk(): Boolean = Dnd.ok(act)
+
+    @JavascriptInterface
+    fun openDnd() {
+        try {
+            act.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: Exception) { }
+    }
+
+    @JavascriptInterface
+    fun dnd(on: Boolean) { Dnd.set(act, on) }
+
+    @JavascriptInterface
+    fun wxSet(lat: Double, lon: Double, on: Boolean) { Wx.set(act, lat, lon, on) }
+
+    @JavascriptInterface
+    fun wxCheck() { Wx.checkAsync(act) }
+
+    @JavascriptInterface
+    fun wxUnit(celsius: Boolean) { Wx.setCelsius(act, celsius) }
+
+    @JavascriptInterface
+    fun setWidget(json: String) { try { Widgets.save(act, json) } catch (e: Exception) { } }
+
+    @JavascriptInterface
+    fun glance(on: Boolean, title: String, body: String) { Notif.glance(act, on, title, body) }
+
+    @JavascriptInterface
+    fun saveFile(name: String, text: String): Boolean {
+        return try {
+            val bytes = text.toByteArray(Charsets.UTF_8)
+            if (Build.VERSION.SDK_INT >= 29) {
+                val cv = ContentValues()
+                cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+                cv.put(MediaStore.MediaColumns.MIME_TYPE, "application/json")
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                val uri = act.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv) ?: return false
+                act.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+            } else {
+                @Suppress("DEPRECATION")
+                val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                dir.mkdirs()
+                File(dir, name).writeBytes(bytes)
+            }
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     fun destroy() {
         try { tts?.shutdown() } catch (e: Exception) { }
         try { sr?.destroy() } catch (e: Exception) { }

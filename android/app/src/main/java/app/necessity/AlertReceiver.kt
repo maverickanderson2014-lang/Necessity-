@@ -18,6 +18,7 @@ class AlertReceiver : BroadcastReceiver() {
                 }
             }
             else -> {
+                if (kind == "pomo") Dnd.set(ctx, false)
                 if (MainActivity.visible) return
                 val title = intent.getStringExtra("title") ?: "Necessity"
                 val body = intent.getStringExtra("body") ?: ""

@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets/web
           cp index.html manifest.webmanifest icon-*.png android/app/src/main/assets/web/
+          cp -r lib android/app/src/main/assets/web/
 
       - name: Build the app
         run: gradle -p android assembleRelease --no-daemon --stacktrace

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lock_desc">Lets Necessity\'s screen time mode lock other apps when your screen time runs out. Messages, Camera and Phone stay open. Necessity only checks which app is open and reads nothing on your screen.</string>
+    <string name="w_trip_desc">Your next trip and when to leave</string>
+    <string name="w_today_desc">The time, the weather and your next task</string>
+    <string name="w_trip">Trip</string>
+    <string name="w_today">Today</string>
 </resources>
